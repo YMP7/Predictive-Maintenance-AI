@@ -1,0 +1,381 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp,amsmath,graphicx,booktabs,array,url,adjustbox,cite}
+\usepackage{newtxmath} % Times maths to match the Times text; replaces amssymb, so load after amsmath
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Starts a new, centred row of author blocks (IEEEtran has no built-in author line break)
+\makeatletter
+\newcommand{\linebreakand}{\end{@IEEEauthorhalign}\hfill\mbox{}\par\mbox{}\hfill\begin{@IEEEauthorhalign}}
+\makeatother
+
+\begin{document}
+
+\title{ATLAS: An Adaptive Machine Cognition Platform for Explainable Predictive Maintenance}
+
+\author{\IEEEauthorblockN{Monish Prasanna Yegireddy}
+\IEEEauthorblockA{Department of CSE-AIML \\
+MLR Institute of Technology \\
+Hyderabad, India \\
+ymonishprasanna@gmail.com}
+\and
+\IEEEauthorblockN{Mukesh Soma}
+\IEEEauthorblockA{Department of CSE-AIML \\
+MLR Institute of Technology \\
+Hyderabad, India \\
+somamukesh284@gmail.com}
+\and
+\IEEEauthorblockN{Yeshwanth Reddy Chelukala}
+\IEEEauthorblockA{Department of CSE-AIML \\
+MLR Institute of Technology \\
+Hyderabad, India \\
+ryeshwanth800@gmail.com}
+\linebreakand
+\IEEEauthorblockN{Kalyan Ram Muppu}
+\IEEEauthorblockA{Department of CSE-AIML \\
+MLR Institute of Technology \\
+Hyderabad, India \\
+kalyanram0504@gmail.com}
+\and
+\IEEEauthorblockN{Shaik. Gouse Pasha}
+\IEEEauthorblockA{Department of CSE-AIML \\
+MLR Institute of Technology \\
+Hyderabad, India \\
+gousepasha@mlrinstitutions.ac.in}}
+
+\maketitle
+
+\begin{abstract}
+A remaining-useful-life (RUL) estimate does not tell an operator what to do or why to believe it. ATLAS is a predictive-maintenance platform that adds both to a RUL predictor. It retrieves labeled run-to-failure cases that resemble the machine at hand, cites them, takes the spread of their labels as uncertainty and ranks four maintenance actions by simulated cost. We tested the parts one at a time on NASA C-MAPSS FD001, which is itself simulated, with illustrative costs. Several did not beat a simpler alternative. On all five training seeds the decision graph costs 7--216\% more than a threshold rule tuned on held-out engines. Replacing the neighbor spread with one constant set from validation residuals raises cost on three seeds, none significantly, and removes the lead-time failures on the other two, where neighbors agreed closely on a wrong value. The retrieval-based confidence score ranks errors about as well as the predicted RUL itself. Gradient boosting on window statistics predicts more accurately than our attention LSTM (RMSE 14.18 against 15.22). Sensor rankings from occlusion lose much of their advantage on C-MAPSS when tested with noise or channel swaps instead. We report where each part helped, where it failed and which development defects we had to guard against.
+\end{abstract}
+
+\begin{IEEEkeywords}
+predictive maintenance, remaining useful life, explainable AI, decision support, maintenance cost, industrial IoT
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Unplanned equipment failure is costly, and many predictive-maintenance (PdM) systems stop at an RUL estimate or a threshold alarm. An operator is left to decide what to do about the estimate, given its uncertainty and the cost of acting too early or too late, and whether to trust it at all. RUL work on benchmarks such as NASA C-MAPSS \cite{saxena} mostly pursues point accuracy \cite{zheng,li,chen,dida}. A second line of work plans maintenance from prognostics \cite{nguyen,mitici,lee,depater,ozcan}. ATLAS joins the two and adds something an operator can check, namely the historical cases behind an estimate.
+
+One architecture predicts RUL, grounds each prediction in labeled historical cases and ranks maintenance actions by simulated expected cost. Machines connect through adapters, and each domain has its own encoder weights and memory. RUL and maintenance decisions exist only for assets with run-to-failure data (C-MAPSS and a simulated pump). We used the integrated system to ask what each part is worth, and we contribute these findings:
+
+\begin{enumerate}
+\tightlist
+\item
+  The label spread of retrieved neighbors is a fragile uncertainty for decisions. It is slightly cheaper than a constant spread on three training seeds and causes lead-time failures on two, where neighbors agree on a value that is too high.
+\item
+  A threshold rule tuned on the same predictions costs less than the Monte Carlo decision graph at the main cost setting on every seed.
+\item
+  A confidence score built from retrieval ranks errors about as well as the predicted RUL, and its similarity term does not help.
+\item
+  A deletion test that reuses the attribution method's own perturbation can overstate how well a sensor ranking holds.
+\item
+  Nearly all defects logged while building the pipeline produced plausible numbers by the wrong method. We list examples with the guard for each.
+\end{enumerate}
+
+We claim neither state-of-the-art RUL accuracy, nor a cost advantage over a tuned threshold rule, nor validation on real run-to-failure data: C-MAPSS is simulated \cite{saxena}, as is our pump data.
+
+\section{Literature Review}
+
+\textbf{RUL prediction.} C-MAPSS \cite{saxena} is the standard turbofan benchmark and defines the asymmetric prognostics and health management (PHM) score. On its FD001 subset a long short-term memory (LSTM) network reports a root-mean-square error (RMSE) of 16.14 \cite{zheng}. A later convolutional network reports 12.61 \cite{li} and an attention LSTM 12.33 \cite{dida}. Attention-based deep models are a common design \cite{chen}, and transformers have been applied to the newer N-CMAPSS data \cite{ma}. Our predictor is a plain LSTM with additive attention \cite{bahdanau}; this paper is about what happens after it.
+
+\textbf{Decisions from prognostics.} Mitici \emph{et al.} \cite{mitici} estimate a RUL distribution with a convolutional network and Monte Carlo dropout, optimize replacement times for one or several engines and report 53\% lower cost than time-based maintenance. Lee and Mitici \cite{lee} give such a distribution to a deep reinforcement learning policy and report 29.3\% lower total cost than replacing at the mean estimated RUL. Nguyen and Medjaher \cite{nguyen} turn LSTM prognostics into failure probabilities over several horizons, de Pater \emph{et al.} \cite{depater} schedule an engine fleet from alarms on imperfect prognostics, and \"Ozcan \cite{ozcan} couples interpretable ensemble prediction with maintenance scheduling. As a planner ATLAS is simpler than these: it picks one of four actions for one unit, from a Gaussian whose spread comes from retrieved cases.
+
+\textbf{Explanation.} Cummins \emph{et al.} \cite{cummins} note that explanation quality in PdM lacks standard evaluation, and Kobayashi and Alam \cite{kobayashi} use attribution to build trust in a digital twin for RUL. We attribute by occlusion \cite{zeiler}, which is cheaper than SHAP \cite{lundberg} and also model-agnostic.
+
+\textbf{Uncertainty and memory.} Monte Carlo dropout \cite{gal} is a standard way to get predictive uncertainty; ATLAS uses the label spread of retrieved cases, and we do not compare the two. Retrieving similar trajectories is the basis of similarity-based prognostics \cite{wang}, and retrieval-augmented models keep knowledge in an external store \cite{lewis}. Monte Carlo simulation is an established way to compare maintenance policies under uncertain lifetimes \cite{marseguerra}.
+
+\textbf{Cross-domain transfer.} LAMA-Net \cite{joseph} aligns latent representations across C-MAPSS subsets with maximum mean discrepancy \cite{gretton}, and transfer component analysis \cite{pan} learns domain-invariant features. ATLAS does no adaptation; it partitions memory by domain. MetroPT \cite{veloso} is a planned real-data target.
+
+\section{Methodology and Architecture}
+
+Figure~\ref{fig:arch} shows the architecture. Data flows from a machine through its adapter to the world model, the memory, the explanation engine, the simulation and the decision graph, with an optional agent safety gate at the end and a learning engine that retrains the world model offline.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=3.2in,keepaspectratio]{figure1.png}
+\caption{ATLAS architecture. The world model yields a 32-d state and a RUL estimate; memory and occlusion attribution ground the estimate; Monte Carlo simulation and the decision graph rank maintenance actions. The language-model agent can raise work orders only through the safety gate, and every order awaits human approval.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Adapter Layer and Canonical Features}
+
+Each machine is reached through an adapter that returns a normalized reading: domain, machine id, timestamp, health index in {[}0,1{]}, features, raw channels and an optional RUL label. Only adapters contain domain-specific code. Adapters exist for C-MAPSS (14 informative sensors), laptop, Android mobile, server and Modbus TCP, including a motor pump whose simulator can run to failure. A conformance suite checks every adapter. For C-MAPSS the health index is computed from the RUL label, \(1-\min(\mathrm{RUL},125)/125\), so it is used only for display and enters no reported result.
+
+\subsection{World Model}
+
+A window of \(L=30\) steps with \(D\) features passes through a two-layer LSTM (hidden size 64) giving \(h_1,\dots,h_L\). Additive attention \cite{bahdanau} computes
+\begin{equation}
+\begin{gathered}
+a_t = v_a^{\top}\tanh(W_a h_t + b_a),\\
+\alpha_t=\frac{\exp(a_t)}{\sum_{j=1}^{L}\exp(a_j)},\qquad
+c=\sum_{t=1}^{L}\alpha_t h_t,
+\end{gathered}
+\end{equation}
+and linear layers give the 32-dimensional state and the RUL estimate, clamped at zero:
+\begin{equation}
+z = W_z c + b_z \in \mathbb{R}^{32},\qquad
+\hat{y} = \max\!\big(0,\; w^{\top} z + b\big).
+\end{equation}
+RUL targets are clipped at 125 cycles. Training uses mean-squared error with Adam, a unit-level 80/20 split, early stopping and a single evaluation on the official test set using the last window of each test unit.
+
+\subsection{Adaptive Machine Knowledge Base (AMKB)}
+
+Experiences are stored in a pgvector index with domain, machine id, cycle, the 32-d state, the ground-truth RUL label and, separately, the model's predicted RUL. For a query state \(z_q\) the cosine distance to a stored \(z_i\) is
+\begin{equation}
+d(z_q,z_i)=1-\frac{z_q\cdot z_i}{\lVert z_q\rVert_2\,\lVert z_i\rVert_2}.
+\end{equation}
+The \(k=10\) nearest labeled neighbors are retrieved by default, excluding the query's own record. An explanation may cite only experiences with ground-truth labels, never the model's own predictions. Retrieval is partitioned by domain. In the FD001 experiments the memory holds the 20,631 windows of the 100 training engines and the queries are the last windows of the 100 test engines, so no test engine can retrieve its own history. A 16-d per-unit fingerprint of degradation slopes (Machine DNA) also supports similarity search between units; no reported result uses it.
+
+\subsection{Explainability}
+
+Let \(d_1,\dots,d_k\) be the cosine distances to the retrieved neighbors, \(\bar s=\frac1k\sum_i 1/(1+d_i)\) their mean similarity and \(\sigma^2\) the variance of their RUL labels. Confidence is
+\begin{equation}
+\mathcal{C}=\bar s\cdot\frac{1}{1+\sigma^{2}}.
+\label{eq:conf}
+\end{equation}
+Because \(\sigma^2\) is in cycles\textsuperscript{2} (the median \(\sigma\) on the test set is 20.6 cycles), \(\mathcal C\) is small (mean 0.035) and in effect a decreasing function of neighbor spread. It is a ranking score, not a probability. Attribution occludes one sensor channel over the whole window and ranks channels by the change in \(\hat y\). A C-MAPSS channel is set to 0, its training minimum after min-max scaling; other domains use the training population mean. Explanation text is filled from a template.
+
+\subsection{Monte Carlo Simulation and Decision Graph}
+
+Given \(\hat y\) and \(\sigma^2\), the simulator draws \(M=1000\) samples \(y^{(m)}\sim\mathcal N(\hat y,\sigma^2)\) clipped to \([0,125]\). Four actions \(a\in\mathcal A\) are evaluated (continue, schedule soon, schedule now, replace immediately) with lead times \(\tau(a)=30,10,3,0\) cycles. The sample cost is
+\begin{equation}
+C(y,a)=\begin{cases}C_{f}, & y\le\tau(a)\\ 0, & y>\tau(a),\ a=\text{continue}\\ C_{b}+C_{d}\,u(a), & \text{otherwise}\end{cases}
+\label{eq:cost}
+\end{equation}
+with \(C_f=\$1000\), \(C_b=\$50\), \(C_d=\$5\) and urgency multiplier \(u(a)\in\{1,1.5,2\}\) for soon, now and replace. These values and the lead times are our own illustrations, not taken from a maintenance source. Expected cost, failure probability and cost dispersion are
+\begin{equation}
+\begin{gathered}
+\mathbb E[C(a)]=\tfrac1M\textstyle\sum_m C(y^{(m)},a),\\
+p_f(a)=\tfrac1M\textstyle\sum_m \mathbb I\big(y^{(m)}\le\tau(a)\big),\\
+\sigma_C(a)=\sqrt{\tfrac1M\textstyle\sum_m\big(C(y^{(m)},a)-\mathbb E[C(a)]\big)^2},
+\end{gathered}
+\end{equation}
+and the recommendation is the lexicographic minimum
+\begin{equation}
+a^{*}=\arg\min_{a\in\mathcal A}\big(\mathbb E[C(a)],\,p_f(a),\,\sigma_C(a),\,\mathrm{name}(a)\big),
+\label{eq:pick}
+\end{equation}
+so a cost tie favors the action less likely to fail. There is no separate hard safety override: Eq.~\eqref{eq:pick} alone produces every recommendation.
+
+\subsection{Learning Engine and Agent Safety Gate}
+
+Retraining is batch and seeded. A candidate is promoted only if its validation RMSE is within 3\% of the best model ever promoted, so the tolerance cannot compound across runs. In 24 gated runs across five domains (three epochs each, on copies of the shipped checkpoints), 14 candidates were promoted and 10 rejected. A language-model assistant can propose work orders only through a structured tool tied to a live alert and to an allowed action for its fault type. Every order needs role-checked human approval, and the agent cannot actuate a machine. Inferences, decisions, promotions and work orders are written to an append-only, hash-chained audit log.
+
+\section{Experimental Setup}
+
+\textbf{Data.} FD001 has 100 training and 100 test engines, one operating condition and one fault mode \cite{saxena}. A simulated motor-pump wear model generates run-to-failure data on six channels (temperature, vibration, current, speed, pressure, power factor): 100 training units (80/20 split by unit) and 50 held-out units cut at a random cycle, evaluated on the last 30-cycle window with truth capped at 125. Laptop, mobile and server results also use synthetic data only. Live adapters run on a laptop and an Android phone, but no reported number uses their data. For each of these three compute domains a seeded generator produces 1,250 windows of 30 steps \ensuremath{\times} 5 channels; the first 1,000 form the memory and the last 250 the queries. Each compute domain's encoder is pretrained on its own data by next-step prediction together with stress-score regression. On these domains \(\hat y\) is therefore a stress score and Eqs.~\eqref{eq:cost}--\eqref{eq:pick} do not apply, although the software still computes an action there. The retrieval label is a stress composite in {[}0,1{]} (for the laptop, \(0.7\,\mathrm{cpu}+0.3\,\mathrm{mem}\)), not a time to failure.
+
+\textbf{Metrics.} We report RMSE and the asymmetric PHM score \cite{saxena},
+\begin{equation}
+S=\sum_{e_i<0}\big(e^{-e_i/13}-1\big)+\sum_{e_i\ge0}\big(e^{e_i/10}-1\big),\quad e_i=\hat y_i-y_i.
+\end{equation}
+Confidence is judged by the Spearman correlation \(r_s\) between \(\mathcal C\) and \(|\hat y-y|\) with a 95\% bootstrap confidence interval (CI, 2,000 resamples), and by the coverage of central intervals of \(\mathcal N(\hat y,\sigma^2)\). The error inflation of cross-domain retrieval is \(\mathrm{RMSE}_{\mathrm{cross}}/\mathrm{RMSE}_{\mathrm{within}}\), predicting each query as the mean label of its 5 nearest latent neighbors.
+
+\textbf{Attribution test.} We perturb the \(k\) top-ranked sensors and, separately, \(k\) random sensors (mean of 20 sets), and count the test cases where the top-ranked set moves \(\hat y\) more. Three perturbations are used: the occlusion that produced the ranking; Gaussian noise with the channel's standard deviation (20 draws); and replacement by the same channel of another case's window (20 donors).
+
+\textbf{Simple predictors.} Ridge regression (penalty 1) and gradient boosting (scikit-learn defaults) are fitted to the mean, last value and slope of each sensor over the window, on the same unit splits as the LSTM.
+
+\textbf{Decision baselines.} (i) A fixed rule replaces when \(\hat y<30\) and otherwise continues. (ii) A cascade replaces below 30 and schedules soon below 60. (iii) A tuned rule has three thresholds (replace \textless{} schedule now \textless{} schedule soon) from \(\{0,5,\dots,100\}\), chosen to minimize mean cost on the checkpoint's 20 held-out validation engines, so no test outcome is used. (iv) To isolate the retrieved spread, we run the decision graph with one \(\sigma\) for all units, equal to the RMSE of the checkpoint on its validation engines (11.2--13.4 cycles). All policies are charged by Eq.~\eqref{eq:cost} against the true test RUL. A second charge adds discarded life, \(C_\ell\,(y-\tau(a))\) per executed maintenance with \(C_\ell=\$0.40\) per cycle, and ``life-aware'' denotes the decision graph with that charge inside its expected cost. A sweep covers \(C_f\in\{250,500,1000,2000,4000\}\), \(\tau(\text{continue})\in\{15,20,30\}\) and \(C_\ell\in\{0,0.4\}\), re-optimizing each policy that can be. Savings carry a paired bootstrap 95\% CI.
+
+\textbf{Protocol.} Training seeds 42--46 each fix their own unit split; accuracy is reported as mean \ensuremath{\pm} standard deviation over them. The single-checkpoint ablations use the seed-46 model (RMSE 15.42, PHM 394.7). Retraining with seed 46 reproduces that model exactly, so it is not an independent replicate of the ablation results. All runs are CPU-only (10 cores, PyTorch).
+
+\section{Results and Discussion}
+
+\subsection{RUL Prediction}
+
+\begin{table}[!t]
+\caption{Test-set accuracy (FD001: 100 units; simulated pump: 50 held-out units).}
+\label{tab:acc}
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Model & RMSE & PHM score \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{FD001, ours (5 seeds)}} \\
+LSTM, linear head & 15.34 \ensuremath{\pm} 0.60 & 426.1 \ensuremath{\pm} 83.6 \\
+LSTM + attention (used by ATLAS) & 15.22 \ensuremath{\pm} 0.31 & 375.0 \ensuremath{\pm} 21.9 \\
+Gradient boosting, window statistics & 14.18 \ensuremath{\pm} 0.44 & 280.4 \ensuremath{\pm} 19.7 \\
+Ridge regression, window statistics & 20.50 \ensuremath{\pm} 0.09 & 1,022 \ensuremath{\pm} 51 \\
+\multicolumn{3}{@{}l}{\emph{FD001, as published}} \\
+LSTM \cite{zheng} & 16.14 & 338 \\
+Deep convolutional network \cite{li} & 12.61 & 273.7 \\
+Attention LSTM \cite{dida} & 12.33 & 200 \\
+\multicolumn{3}{@{}l}{\emph{Simulated pump}} \\
+LSTM + attention (5 seeds) & 7.71 \ensuremath{\pm} 0.27 & 42.4 \ensuremath{\pm} 3.0 \\
+Constant-mean baseline & 40.51 & 13,440 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:acc} gives test-set accuracy. Attention lowers the variation of the PHM score across seeds (coefficient of variation 5.8\% against 19.6\%). Our LSTM has a lower RMSE than \cite{zheng} but a higher PHM score. The newer published models \cite{li,dida} are clearly better, and so is gradient boosting on 42 window statistics, at a fraction of the effort. We keep the LSTM because the memory needs its 32-d state; we have not tested whether another encoder would retrieve better neighbors. The pump figure measures fit to our own simulator, not to real pumps.
+
+\subsection{Decision Value}
+
+\begin{table}[!t]
+\caption{Decision policies on 100 FD001 test units (ablation checkpoint). Actions: continue/soon/now/replace; Fail.: lead-time failures; Disc.: remaining-life cycles discarded by executed maintenance; costs in \$ by Eq.~\eqref{eq:cost} and with the discarded-life charge added.}
+\label{tab:dec}
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Policy & Actions & Fail. & Disc. & Cost & + life \\
+\midrule
+Fixed (\textless{} 30) & 76/0/0/24 & 2 & 424 & 3,440 & 3,610 \\
+Cascade (30/60) & 65/11/0/24 & 0 & 845 & 2,045 & 2,383 \\
+Tuned (10/20/45) & 70/17/8/5 & 0 & 470 & 1,695 & 1,883 \\
+ATLAS, neighbor \(\sigma\) & 68/14/13/5 & 0 & 718 & 1,817.50 & 2,104.70 \\
+ATLAS, constant \(\sigma\) & 66/2/5/27 & 0 & 870 & 2,017.50 & 2,365.50 \\
+ATLAS, life-aware & 71/14/13/2 & 0 & 437 & 1,637.50 & 1,812.30 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!t]
+\caption{Cost in \$ by Eq.~\eqref{eq:cost} on each training seed, with lead-time failures in parentheses where any occur. Min.\ \(\sigma\): larger of the neighbor and constant values.}
+\label{tab:seeds}
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Seed & Fixed & Cascade & Tuned & Neighbor \(\sigma\) & Constant \(\sigma\) & Min.\ \(\sigma\) \\
+\midrule
+42 & 2,560 (1) & 2,055 & 1,580 & 1,910 & 1,955 & 2,255 \\
+43 & 6,260 (5) & 2,085 & 1,580 & 1,700 & 1,895 & 2,072.50 \\
+44 & 7,200 (6) & 2,025 & 1,585 & 5,015 (3) & 1,777.50 & 2,432.50 \\
+45 & 9,080 (8) & 2,015 & 1,635 & 3,060 (1) & 1,842.50 & 2,380 \\
+46 & 3,440 (2) & 2,045 & 1,695 & 1,817.50 & 2,017.50 & 2,197.50 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textbf{Against threshold rules.} In Table~\ref{tab:dec} the fixed rule pays for 24 replacements at \$60 and for two units it continued at true RUL 28 and 29, at \$1,000 each, so the 47\% saving of ATLAS against it rests on two units. Against the tuned rule ATLAS costs 7.2\% more (95\% CI: 5.8\% less to 24.3\% more), or 11.8\% more once discarded life is charged. Table~\ref{tab:seeds} shows the same on the other seeds: ATLAS saves 25--73\% against the fixed rule but costs 7--216\% more than the tuned rule. Against the cascade it saves 7--18\% on seeds 42, 43 and 46 and costs 148\% and 52\% more on seeds 44 and 45. Over the 30 sweep settings on the ablation checkpoint it beats the tuned rule in 12, the fixed rule in 18 and the cascade in 22. Where failure is expensive (\(C_f\geq2000\) and \(\tau(\text{continue})\geq20\), eight settings with both values of \(C_\ell\)) it costs 4--59\% more than the tuned rule.
+
+The two policies need different labeled data. The tuned rule needs a predictor trained on run-to-failure trajectories, plus held-out labeled engines on which to fit its thresholds. The decision graph fits no threshold and takes stated costs and lead times, but it needs run-to-failure trajectories both to train its predictor and to fill the memory that supplies \(\sigma\).
+
+\textbf{Life-aware cost.} Re-optimized with the discarded-life charge, ATLAS costs 3.8\% less than the tuned rule with that charge (95\% CI: 0.9\% more to 12.0\% less). It also costs \$180 less than plain ATLAS by Eq.~\eqref{eq:cost} itself. The difference is exactly three units (true RUL 66, 87 and 128) that plain ATLAS replaced and the life-aware policy left running. Their neighbors disagreed widely (\(\sigma\) of 53--67 cycles). Under Eq.~\eqref{eq:cost} an early replacement costs only \$60, so continuing loses once the sampled probability of failing within 30 cycles passes about 6\%, which such a spread easily does. The excess is specific to these units: averaged over all 100, the sampled probability is 0.25, matching the 25 units that did fail within 30 cycles.
+
+\textbf{Does the neighbor spread help?} On seeds 42, 43 and 46 the neighbor spread is 2--10\% cheaper than the constant, and no interval excludes zero. On seeds 44 and 45 it costs 2.8 and 1.7 times as much (the seed-44 interval excludes zero). Over the sweep on the ablation checkpoint it is cheaper in 16 of 30 settings. The failures on seeds 44 and 45 are units whose neighbors agreed. On seed 44 three units were predicted at about 34 cycles with \(\sigma\) between 1.4 and 2.5, and their true RUL was 21--29. On seed 45 one unit was predicted at 15 with \(\sigma=1.3\) and had 10 cycles left. Retrieval in the predictor's own latent space can repeat the predictor's mistake with apparent certainty.
+
+A floor on the estimate does not repair this: ATLAS already never continues a unit predicted below 30 cycles, so such a rule changes no action on any checkpoint. A floor on the spread (Min.\ \(\sigma\) in Table~\ref{tab:seeds}) does remove every failure. We chose it after seeing these results, so it needs a fresh test, and it costs more than the constant alone on all five seeds because it keeps the wide spreads that trigger early replacement. The constant matters too: between 5 and 40 cycles its cost on the ablation checkpoint ranges from \$1,615 to \$2,872.50, which is why we fix it from validation residuals and not from test outcomes.
+
+On the 10 near-failure units of the ablation checkpoint (true RUL \ensuremath{\leq} 15), ATLAS acted urgently on 9 and the cascade on 10; the remaining unit (true RUL 14) was scheduled soon with a 4-cycle margin.
+
+\subsection{Grounding, Confidence and Attribution}
+
+\begin{table}[!t]
+\caption{Spearman \(r_s\) between a score and absolute error (100 test units; 95\% bootstrap CI).}
+\label{tab:conf}
+\centering\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Score & Ablation checkpoint & Seeds 42--46 \\
+\midrule
+\(\mathcal C\), Eq.~\eqref{eq:conf} & \ensuremath{-}0.51 {[}\ensuremath{-}0.66, \ensuremath{-}0.33{]} & \ensuremath{-}0.45 \ensuremath{\pm} 0.04 \\
+Neighbor spread only (\(-\sigma\)) & \ensuremath{-}0.51 {[}\ensuremath{-}0.66, \ensuremath{-}0.33{]} & \ensuremath{-}0.45 \ensuremath{\pm} 0.04 \\
+Similarity only (\(\bar s\)) & +0.47 {[}0.28, 0.63{]} & +0.42 \ensuremath{\pm} 0.04 \\
+Prediction only (\(-\hat y\), no memory) & \ensuremath{-}0.45 {[}\ensuremath{-}0.61, \ensuremath{-}0.26{]} & \ensuremath{-}0.43 \ensuremath{\pm} 0.04 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:conf} shows that confidence falls as error rises, but its ranking is that of neighbor spread alone. The predicted RUL ranks errors almost as well: the difference in \(r_s\) is \ensuremath{-}0.06 (95\% CI: \ensuremath{-}0.17 to 0.04), and the interval includes zero on every checkpoint. The similarity term is close to 1 for all units and on its own points the wrong way. The Gaussian intervals cover the true RUL for 63\%, 85\%, 87\% and 91\% of units at nominal 50\%, 80\%, 90\% and 95\%, so neither the score nor the intervals are calibrated. A split-conformal interval, \(\hat y \pm q\) with \(q=22.0\) cycles taken from the 20 held-out FD001 training engines, covers 85\% of test units at nominal 90\% (95\% CI: 76.7 to 90.7; mean width 42.8 cycles). It falls short because calibration windows span whole capped lives while test windows end at truncation.
+
+\begin{table}[!t]
+\caption{One recommendation (test unit 32), chosen before looking at outcomes as the unit of median neighbor spread among the 32 that ATLAS sends to maintenance.}
+\label{tab:example}
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.66\columnwidth}@{}}
+\toprule
+Estimate & 29.0 cycles, \(\sigma=4.2\) \\
+Confidence & 17th highest of 100 units \\
+Cited cases (3 of 10) & engine 90 at cycle 133 (RUL 21); engine 57 at cycle 108 (RUL 29); engine 43 at cycle 172 (RUL 35) \\
+All 10 labels & 21 to 35 cycles, mean 27.3 \\
+Top sensors & T24, Ps30 and Nc; occluding one raises the estimate by 29.2, 25.7 and 25.0 cycles \\
+Expected cost & continue \$615 (\(p_f=0.62\)); soon \$55; now \$57.50; replace \$60 \\
+Recommendation & schedule maintenance soon \\
+True RUL (afterwards) & 21 cycles \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:example} shows what an operator receives. The software prints the raw score with a coarse label, which reads ``Low'' here (0.053) although the unit ranks 17th of 100, so a rank or band is the better display. Every explanation cites labeled cases by construction. That is not evidence that the explanation is useful, and we ran no user study.
+
+\begin{table}[!t]
+\caption{Attribution test: percentage of test cases where perturbing the \(k\) top-ranked sensors moves \(\hat y\) more than perturbing random sensors, shown for \(k=2\) and \(k=3\).}
+\label{tab:attr}
+\centering\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Domain & Occlusion & Noise & Channel swap \\
+\midrule
+C-MAPSS & 90, 94 & 66, 75 & 54, 69 \\
+Pump (simulated) & 82, 82 & 90, 86 & 94, 94 \\
+Laptop & 73, 70 & 80, 67 & 35, 43 \\
+Mobile & 69, 72 & 90, 76 & 90, 90 \\
+Server & 73, 63 & 84, 86 & 91, 87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Attribution looks strong on C-MAPSS when tested with its own occlusion (Table~\ref{tab:attr}). Much of that advantage disappears under noise and channel swaps, and on the laptop domain the swapped top sensors move the output less often than random ones. The pump ranking holds under all three. We therefore describe the output as occlusion sensitivity and make no general claim that it is faithful to the model.
+
+\subsection{Cross-Domain Retrieval Diagnostic}
+
+To ask whether compute domains could share one memory, we encode the queries of one with a second one's encoder and match them to that domain's memory and labels. Within this \(3\times3\) matrix each domain does best with its own encoder and memory (RMSE 0.096 laptop, 0.030 mobile, 0.040 server). The other pairings inflate error 2.57--11.56 times, worst for mobile queries on the laptop encoder. Part of this is built in, because the domains' labels are different stress composites. The result supports keeping memory partitioned; it does not show that the representations themselves differ.
+
+\subsection{System Performance}
+
+Per C-MAPSS request on CPU only (mean over 100 trials, \(k=5\)), the world model takes 0.63 ms, pgvector retrieval 1.18 ms (\(k=10\), 17,737 vectors), Machine DNA lookup 0.96 ms, occlusion attribution 10.40 ms (14 passes) and Monte Carlo 1.60 ms (1,000 rollouts). End to end takes 21.78 ms. Occlusion attribution dominates, and the 7 ms beyond the 14.8 ms sum of the stages is overhead, mostly checkouts from two database connection pools. Throughput peaked at 49 requests/s for context and 17.4 requests/s for full decisions, with no errors, at about 282 MB of process memory.
+
+\subsection{Development Defects and Guards}
+
+We logged defects as we found them; this is a record of practice, not a controlled study. Nearly all gave a plausible result computed by the wrong method. The register holds 13 defects and 2 near-misses. Six examples, each with its guard, are: a ReLU output head that zeroed RUL for some initializations (a one-off multi-seed diagnostic); cosine distance used as similarity, which inverted confidence (a near-identical-neighbor test); an alphabetical tie-break that favored inaction (a tie-break order test); cross-domain distances that tracked padded dimensions (a transfer-study unit test); a live API that used untrained fallback encoders (a trained flag and test); and path traversal in static file serving (traversal-payload tests). Outside the register we found scoring of all windows instead of the last per unit (baseline RMSE 48.8 instead of 15.4), mixed clipped and raw RUL scales, and retrieval returning the query itself. Later we found that the manuscript described a safety override the code lacks, that live laptop, phone and server windows reached their models in alphabetical rather than training column order, and that C-MAPSS retraining scored its gate on differently scaled data from what the served model receives. The live phone bridge added five: current in \textmu{}A read as mA; the string ``UNPLUGGED'' read as charging; placeholder values from a failed read shown as live; a name query that returned the uncalibrated accelerometer; and serialized phone calls that queued past the timeout and fell back to simulation without notice. The queueing fix was checked only on the device.
+
+\section{Limitations and Threats to Validity}
+
+Only FD001 is used, so we do not know whether the threshold-rule comparison holds with several operating conditions (FD002--FD004). All run-to-failure data are simulated and compute telemetry is synthetic. Costs, lead times and urgency multipliers are illustrative. ATLAS decides one unit at a time and does not schedule crews or downtime shared between units. Domains share code and architecture but not weights, and we did not compare against a single model conditioned on the domain. Confidence is not compared with Monte Carlo dropout or ensembles, and the conformal interval exists for C-MAPSS only. There is no hard safety override, the domain encoders have one seed each and the agent's grounding checks structure, not the truth of free text; human approval is the final barrier.
+
+\section{Conclusion and Future Work}
+
+ATLAS turns a RUL estimate into cited cases, a confidence rank and a costed recommendation, and testing its parts showed that each link is easier to build than to justify. The retrieved cases give an operator something to check, although we have not tested whether that helps anyone. Their label spread is a weak basis for decisions on its own: when neighbors agree on a wrong value, the policy leaves a failing unit running. A tuned threshold rule is cheaper on every seed, and a simpler regressor predicts better than our LSTM. Next we plan an uncertainty that cannot collapse when neighbors agree, a fresh test of the spread floor on FD002--FD004, and real cost, lead-time and run-to-failure data.
+
+\section*{Code and Data Availability}
+
+C-MAPSS is publicly available \cite{saxena}. The ATLAS code and result files are available under the Apache-2.0 license at \url{https://github.com/YMP7/Predictive-Maintenance-AI}. The retrained checkpoints are available from the authors on request.
+
+\begin{thebibliography}{24}
+\bibitem{saxena} A. Saxena, K. Goebel, D. Simon, and N. Eklund, ``Damage propagation modeling for aircraft engine run-to-failure simulation,'' in \emph{Proc. Int. Conf. Prognostics and Health Management}, 2008.
+\bibitem{zheng} S. Zheng, K. Ristovski, A. Farahat, and C. Gupta, ``Long short-term memory network for remaining useful life estimation,'' in \emph{Proc. IEEE ICPHM}, 2017, pp.~88--95.
+\bibitem{li} X. Li, Q. Ding, and J.-Q. Sun, ``Remaining useful life estimation in prognostics using deep convolution neural networks,'' \emph{Reliab. Eng. Syst. Saf.}, vol.~172, pp.~1--11, 2018, doi:10.1016/j.ress.2017.11.021.
+\bibitem{chen} Z. Chen, M. Wu, R. Zhao, F. Guretno, R. Yan, and X. Li, ``Machine remaining useful life prediction via an attention-based deep learning approach,'' \emph{IEEE Trans. Ind. Electron.}, vol.~68, no.~3, pp.~2521--2531, 2021.
+\bibitem{dida} M. Dida, A. Cheriet, and M. Belhadj, ``Remaining useful life prediction using attention-LSTM neural network of aircraft engines,'' \emph{Int. J. Prognostics and Health Management}, vol.~16, no.~2, 2025, doi:10.36001/ijphm.2025.v16i2.4274.
+\bibitem{nguyen} K. T. P. Nguyen and K. Medjaher, ``A new dynamic predictive maintenance framework using deep learning for failure prognostics,'' \emph{Reliab. Eng. Syst. Saf.}, vol.~188, pp.~251--262, 2019, doi:10.1016/j.ress.2019.03.018.
+\bibitem{mitici} M. Mitici, I. de Pater, A. Barros, and Z. Zeng, ``Dynamic predictive maintenance for multiple components using data-driven probabilistic RUL prognostics: The case of turbofan engines,'' \emph{Reliab. Eng. Syst. Saf.}, vol.~234, art. 109199, 2023, doi:10.1016/j.ress.2023.109199.
+\bibitem{lee} J. Lee and M. Mitici, ``Deep reinforcement learning for predictive aircraft maintenance using probabilistic remaining-useful-life prognostics,'' \emph{Reliab. Eng. Syst. Saf.}, vol.~230, art. 108908, 2023, doi:10.1016/j.ress.2022.108908.
+\bibitem{depater} I. de Pater, A. Reijns, and M. Mitici, ``Alarm-based predictive maintenance scheduling for aircraft engines with imperfect remaining useful life prognostics,'' \emph{Reliab. Eng. Syst. Saf.}, vol.~221, art. 108341, 2022, doi:10.1016/j.ress.2022.108341.
+\bibitem{ozcan} H. \"Ozcan, ``Interpretable ensemble remaining useful life prediction enables dynamic maintenance scheduling for aircraft engines,'' \emph{Sci. Rep.}, vol.~15, art. 39795, 2025, doi:10.1038/s41598-025-23473-2.
+\bibitem{ma} Q. Ma, M. Zhang, Y. Xu, J. Song, and T. Zhang, ``Remaining useful life estimation for turbofan engine with transformer-based deep architecture,'' in \emph{Proc. Int. Conf. Automation and Computing (ICAC)}, 2021, doi:10.23919/ICAC50006.2021.9594150.
+\bibitem{bahdanau} D. Bahdanau, K. Cho, and Y. Bengio, ``Neural machine translation by jointly learning to align and translate,'' in \emph{Proc. ICLR}, 2015.
+\bibitem{cummins} L. Cummins, A. Sommers, S. B. Ramezani, S. Mittal, J. Jabour, M. Seale, and S. Rahimi, ``Explainable predictive maintenance: A survey of current methods, challenges and opportunities,'' \emph{IEEE Access}, vol.~12, pp.~57574--57602, 2024, doi:10.1109/ACCESS.2024.3391130.
+\bibitem{kobayashi} K. Kobayashi and S. B. Alam, ``Explainable, interpretable and trustworthy AI for intelligent digital twin: Case study on remaining useful life,'' arXiv:2301.06676, 2023.
+\bibitem{zeiler} M. D. Zeiler and R. Fergus, ``Visualizing and understanding convolutional networks,'' in \emph{Proc. ECCV}, 2014.
+\bibitem{lundberg} S. M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \emph{Proc. NeurIPS}, 2017.
+\bibitem{gal} Y. Gal and Z. Ghahramani, ``Dropout as a Bayesian approximation: Representing model uncertainty in deep learning,'' in \emph{Proc. ICML}, PMLR vol.~48, 2016, pp.~1050--1059.
+\bibitem{wang} T. Wang, J. Yu, D. Siegel, and J. Lee, ``A similarity-based prognostics approach for remaining useful life estimation of engineered systems,'' in \emph{Proc. Int. Conf. PHM}, 2008.
+\bibitem{lewis} P. Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. NeurIPS}, 2020.
+\bibitem{marseguerra} M. Marseguerra and E. Zio, ``Optimizing maintenance and repair policies via a combination of genetic algorithms and Monte Carlo simulation,'' \emph{Reliab. Eng. Syst. Saf.}, vol.~68, no.~1, pp.~69--83, 2000, doi:10.1016/S0951-8320(00)00007-7.
+\bibitem{joseph} M. Joseph and V. Lalwani, ``LAMA-Net: Unsupervised domain adaptation via latent alignment and manifold learning for RUL prediction,'' arXiv:2208.08388, 2022.
+\bibitem{gretton} A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Sch\"olkopf, and A. Smola, ``A kernel two-sample test,'' \emph{J. Mach. Learn. Res.}, vol.~13, pp.~723--773, 2012.
+\bibitem{pan} S. J. Pan, I. W. Tsang, J. T. Kwok, and Q. Yang, ``Domain adaptation via transfer component analysis,'' \emph{IEEE Trans. Neural Netw.}, vol.~22, no.~2, pp.~199--210, 2011.
+\bibitem{veloso} B. Veloso, R. P. Ribeiro, J. Gama, and P. M. Pereira, ``The MetroPT dataset for predictive maintenance,'' \emph{Sci. Data}, vol.~9, art. 764, 2022, doi:10.1038/s41597-022-01877-3.
+\end{thebibliography}
+
+\end{document}

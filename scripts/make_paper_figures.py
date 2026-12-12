@@ -59,9 +59,9 @@ def fig_architecture():
         arrow(17.8, y + 3.75, 22.2, 33.75)
     box(23, 9, 12, 49.5, "Adapter\nlayer\n\nNormalized\nReading\n\nhealth index\n[0, 1]\n+ canonical\nfeatures")
 
-    arrow(35.8, 46, 40.2, 46, "30 x D", dy=2)
+    arrow(35.8, 46, 40.2, 46, "30 x D", dy=7)  # above the boxes: the gap is narrower than the text
     box(41, 41, 17, 10, "World model\n2-layer LSTM\n+ attention")
-    arrow(58.8, 46, 63.2, 46, "z, RUL", dy=2)
+    arrow(58.8, 46, 63.2, 46, "z, RUL", dy=7)
     box(64, 41, 16, 10, "AMKB memory\npgvector cosine\nlabeled only")
     box(64, 26, 16, 10, "Machine DNA\n16-d fingerprint\n(z-scored)")
     arrow(72, 40.2, 72, 36.8)

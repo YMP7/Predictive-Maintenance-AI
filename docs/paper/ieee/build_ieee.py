@@ -48,13 +48,14 @@ for name in ("Normal", "Body Text", "First Paragraph", "Compact"):
     if name in names:
         st = doc.styles[name]
         st.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        st.paragraph_format.space_after = Pt(4)
+        st.paragraph_format.space_after = Pt(1)
         st.paragraph_format.space_before = Pt(0)
+        st.paragraph_format.line_spacing = 0.95  # IEEE template body spacing
 set_font(S["Heading 1"], 10, bold=False)
 set_font(S["Heading 2"], 10, bold=False, italic=True)
 for n in ("Heading 1", "Heading 2"):
-    S[n].paragraph_format.space_before = Pt(8)
-    S[n].paragraph_format.space_after = Pt(4)
+    S[n].paragraph_format.space_before = Pt(6)
+    S[n].paragraph_format.space_after = Pt(3)
     S[n].paragraph_format.keep_with_next = True
 
 # Roman-numeral / lettered heading numbers, IEEE style
@@ -63,7 +64,7 @@ h1 = h2 = 0
 for p in doc.paragraphs:
     if p.style.name == "Heading 1":
         t = p.text.strip()
-        if t.lower() in ("references", "code and data availability"):  # unnumbered back matter
+        if t.lower() in ("references", "code and data availability", "acknowledgment"):  # unnumbered back matter
             label = t.upper()
         else:
             h1 += 1
@@ -88,6 +89,8 @@ for p in doc.paragraphs:
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         p.paragraph_format.left_indent = Inches(0.3)
         p.paragraph_format.first_line_indent = Inches(-0.3)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.space_before = Pt(0)
         for r in p.runs:
             r.font.size = Pt(8)
     elif sn in ("Image Caption", "Table Caption", "Caption"):
@@ -115,17 +118,46 @@ for t in doc.tables:
         e.set(qn("w:color"), "000000")
         borders.append(e)
     t._tbl.tblPr.append(borders)
+    # Column widths follow each column's longest entry; narrow cell margins leave room for seven columns
+    margins = OxmlElement("w:tblCellMar")
+    for edge in ("left", "right"):
+        m = OxmlElement(f"w:{edge}")
+        m.set(qn("w:w"), "43")
+        m.set(qn("w:type"), "dxa")
+        margins.append(m)
+    look = t._tbl.tblPr.find(qn("w:tblLook"))
+    look.addprevious(margins)  # schema order: tblCellMar precedes tblLook
+    # count cells in the rows: pandoc often leaves tblGrid empty, so t.columns would be 0
+    rows = [row._tr.tc_lst for row in t.rows]
+    longest = []
+    for col in range(len(rows[0])):
+        texts = [r[col].xpath("string(.)") for r in rows if sum(bool(c.xpath("string(.)")) for c in r) > 1]
+        longest.append(min(max(map(len, texts)), 48) + 2)
+    widths = [Inches(3.45 * n / sum(longest)) for n in longest]
+    t.autofit = False
+    tbl_w = t._tbl.tblPr.find(qn("w:tblW"))
+    tbl_w.set(qn("w:type"), "dxa")
+    tbl_w.set(qn("w:w"), str(int(3.45 * 1440)))
+    grid = t._tbl.tblGrid
+    for child in list(grid):
+        grid.remove(child)
+    for width in widths:
+        grid.add_gridCol().w = width
+    for r in rows:
+        for tc, width in zip(r, widths):
+            tc.width = width
     for row in t.rows:
         for c in row.cells:
             for p in c.paragraphs:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.space_after = Pt(0)
                 for r in p.runs:
                     r.font.size = Pt(8)
 
 # Page: US Letter; title/abstract single column, body two columns
 sec = doc.sections[0]
 sec.page_width, sec.page_height = Inches(8.5), Inches(11)
-sec.left_margin = sec.right_margin = Inches(0.75)
+sec.left_margin = sec.right_margin = Inches(0.625)  # IEEE US Letter template
 sec.top_margin, sec.bottom_margin = Inches(0.75), Inches(1.0)
 sectPr = sec._sectPr
 
