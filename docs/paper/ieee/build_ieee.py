@@ -1,6 +1,7 @@
 """Build the two-column IEEE-style .docx from paper.md (pandoc) and fix up layout."""
 import copy
 import subprocess
+import sys
 from pathlib import Path
 
 from docx import Document
@@ -10,8 +11,10 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 here = Path(__file__).parent
-raw, out = here / "raw.docx", here / "ATLAS_IEEE_Conference_Paper.docx"
-subprocess.run(["pandoc", "paper.md", "-o", str(raw), "--from", "markdown+tex_math_dollars"],
+src = sys.argv[1] if len(sys.argv) > 1 else "paper.md"
+name = sys.argv[2] if len(sys.argv) > 2 else "ATLAS_IEEE_Conference_Paper.docx"
+raw, out = here / "raw.docx", here / name
+subprocess.run(["pandoc", src, "-o", str(raw), "--from", "markdown+tex_math_dollars"],
                cwd=here, check=True)
 
 doc = Document(raw)
