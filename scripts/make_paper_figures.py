@@ -73,11 +73,11 @@ def fig_architecture():
     box(78, 4, 21, 14, "Decision graph\n4 actions, lead times\n30 / 10 / 3 / 0 cycles\nrank: E[cost], P(fail),\nstd, name",
         fc="#fdf1e6", ec=ORANGE)
 
-    box(41, 23, 17, 10, "Learning engine\nretrain -> gate\n(within 3% of best)\natomic promote", fc="#f1f8f3", ec=GREEN)
+    box(41, 23, 17, 10, "Learning engine\nretrain; promote\nonly if within\n3% of best", fc="#f1f8f3", ec=GREEN)
     arrow(49.5, 33.8, 49.5, 40.2)
-    box(41, 4, 33, 13, "LLM agent safety gate\nlive alert (< 24 h) + exact fault match\n+ allowed action per fault\n"
-        "-> Pending Approval -> human sign-off", fc="#fbeeee", ec=RED)
-    arrow(77.2, 11, 74.8, 11)
+    # The agent's work-order check sits off the decision path: no arrow from the decision graph,
+    # and it never changes a recommendation (paper Sec. III-G).
+    box(41, 4, 33, 13, "LLM agent work-order check (off the\ndecision path): <= 3 orders/machine/day;\nhigh/critical: alert < 24 h, fault match,\nallowed action -> human approval", fc="#fbeeee", ec=RED)
     save(fig, "fig1_architecture.png")
 
 
