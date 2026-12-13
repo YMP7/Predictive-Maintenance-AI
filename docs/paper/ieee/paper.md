@@ -219,7 +219,7 @@ On the 10 near-failure units of the ablation checkpoint (true RUL ≤ 15), ATLAS
 | Similarity only ($\bar s$) | +0.47 \[0.28, 0.63\] | +0.42 ± 0.04 |
 | Prediction only ($-\hat y$, no memory) | −0.45 \[−0.61, −0.26\] | −0.43 ± 0.04 |
 
-Table IV shows that confidence falls as error rises, but its ranking is that of neighbor spread alone. The predicted RUL ranks errors almost as well: the difference in $r_s$ is −0.06 (95% CI: −0.17 to 0.04), and the interval includes zero on every checkpoint. The similarity term is close to 1 for all units and on its own points the wrong way. The Gaussian intervals cover the true RUL for 63%, 85%, 87% and 91% of units at nominal 50%, 80%, 90% and 95%, so neither the score nor the intervals are calibrated.
+Table IV shows that confidence falls as error rises, but its ranking is that of neighbor spread alone. The predicted RUL ranks errors almost as well: the difference in $r_s$ is −0.06 (95% CI: −0.17 to 0.04), and the interval includes zero on every checkpoint. The similarity term is close to 1 for all units and on its own points the wrong way. The Gaussian intervals cover the true RUL for 63%, 85%, 87% and 91% of units at nominal 50%, 80%, 90% and 95%, so neither the score nor the intervals are calibrated. A split-conformal interval, $\hat y \pm q$ with $q=22.0$ cycles taken from the 20 held-out FD001 training engines, covers 85% of test units at nominal 90% (95% CI: 76.7 to 90.7; mean width 42.8 cycles). It falls short because calibration windows span whole capped lives while test windows end at truncation.
 
 : TABLE V. One recommendation (test unit 32), chosen before looking at outcomes as the unit of median neighbor spread among the 32 that ATLAS sends to maintenance.
 
@@ -261,7 +261,7 @@ We logged defects as we found them; this is a record of practice, not a controll
 
 # Limitations and Threats to Validity
 
-Only FD001 is used, so we do not know whether the threshold-rule comparison holds with several operating conditions (FD002–FD004). All run-to-failure data are simulated and compute telemetry is synthetic. Costs, lead times and urgency multipliers are illustrative. ATLAS decides one unit at a time and does not schedule crews or downtime shared between units. Domains share code and architecture but not weights, and we did not compare against a single model conditioned on the domain. Confidence is not compared with Monte Carlo dropout or ensembles. There is no hard safety override, the domain encoders have one seed each and the agent's grounding checks structure, not the truth of free text; human approval is the final barrier.
+Only FD001 is used, so we do not know whether the threshold-rule comparison holds with several operating conditions (FD002–FD004). All run-to-failure data are simulated and compute telemetry is synthetic. Costs, lead times and urgency multipliers are illustrative. ATLAS decides one unit at a time and does not schedule crews or downtime shared between units. Domains share code and architecture but not weights, and we did not compare against a single model conditioned on the domain. Confidence is not compared with Monte Carlo dropout or ensembles, and the conformal interval exists for C-MAPSS only. There is no hard safety override, the domain encoders have one seed each and the agent's grounding checks structure, not the truth of free text; human approval is the final barrier.
 
 # Conclusion and Future Work
 
@@ -269,7 +269,7 @@ ATLAS turns a RUL estimate into cited cases, a confidence rank and a costed reco
 
 # Code and Data Availability {.unnumbered}
 
-C-MAPSS is publicly available [1]. The ATLAS code and result files are at <https://github.com/YMP7/Predictive-Maintenance-AI>. The retrained checkpoints are available from the authors on request.
+C-MAPSS is publicly available [1]. The ATLAS code and result files are available under the Apache-2.0 license at <https://github.com/YMP7/Predictive-Maintenance-AI>. The retrained checkpoints are available from the authors on request.
 
 # References {.unnumbered}
 
