@@ -1,0 +1,309 @@
+{
+  "seeds": {
+    "42": {
+      "rmse": 15.31943130493164,
+      "rmse_capped": 13.925261497497559,
+      "sweep": {
+        "neighbour_cheaper_than_const": 20,
+        "neighbour_equal_const": 0,
+        "neighbour_cheaper_than_tuned": 4,
+        "const_cheaper_than_tuned": 2,
+        "neighbour_vs_const_median_pct": -9.043987965556592,
+        "costly_failure_loss_vs_tuned_pct_range": [
+          -1.3605442176870763,
+          31.129296235679192
+        ],
+        "costly_settings": 8,
+        "neighbour_cheaper_than_fixed_rule": 21,
+        "neighbour_cheaper_than_cascade": 25
+      },
+      "retrieval": {
+        "learned_state": {
+          "neighbour_mean_rmse": 16.714580535888672,
+          "median_sigma": 9.802359580993652,
+          "rs_spread_error": -0.38724738784964813,
+          "actions": [
+            72,
+            8,
+            12,
+            8
+          ],
+          "failures": 0,
+          "discarded": 453.0,
+          "cost": 1610.0,
+          "cost_with_life": 1791.2
+        },
+        "window_statistics": {
+          "neighbour_mean_rmse": 16.917150497436523,
+          "median_sigma": 10.439950942993164,
+          "rs_spread_error": -0.3596170405567958,
+          "actions": [
+            64,
+            5,
+            10,
+            21
+          ],
+          "failures": 0,
+          "discarded": 936.0,
+          "cost": 2110.0,
+          "cost_with_life": 2484.4
+        },
+        "learned_vs_statistics_cost_ci95": [
+          10.977698412698414,
+          37.18798979244941
+        ]
+      },
+      "partial_spread_error_given_prediction": {
+        "rho": 0.30875803313122974,
+        "ci95": [
+          0.1185243540008056,
+          0.4729387078040675
+        ]
+      }
+    },
+    "43": {
+      "rmse": 14.608612060546875,
+      "rmse_capped": 13.190978050231934,
+      "sweep": {
+        "neighbour_cheaper_than_const": 14,
+        "neighbour_equal_const": 0,
+        "neighbour_cheaper_than_tuned": 16,
+        "const_cheaper_than_tuned": 10,
+        "neighbour_vs_const_median_pct": 2.7873519690668203,
+        "costly_failure_loss_vs_tuned_pct_range": [
+          3.4810126582278444,
+          999.7907949790795
+        ],
+        "costly_settings": 8,
+        "neighbour_cheaper_than_fixed_rule": 14,
+        "neighbour_cheaper_than_cascade": 18
+      },
+      "retrieval": {
+        "learned_state": {
+          "neighbour_mean_rmse": 15.914380073547363,
+          "median_sigma": 9.161221504211426,
+          "rs_spread_error": -0.38498649864986495,
+          "actions": [
+            73,
+            15,
+            9,
+            3
+          ],
+          "failures": 0,
+          "discarded": 338.0,
+          "cost": 1522.5,
+          "cost_with_life": 1657.7
+        },
+        "window_statistics": {
+          "neighbour_mean_rmse": 16.917150497436523,
+          "median_sigma": 10.439950942993164,
+          "rs_spread_error": -0.2917500502564894,
+          "actions": [
+            65,
+            5,
+            12,
+            18
+          ],
+          "failures": 0,
+          "discarded": 880.0,
+          "cost": 2045.0,
+          "cost_with_life": 2397.0000000000005
+        },
+        "learned_vs_statistics_cost_ci95": [
+          12.247104870273978,
+          39.51868596357842
+        ]
+      },
+      "partial_spread_error_given_prediction": {
+        "rho": 0.2619226744654651,
+        "ci95": [
+          0.08076232408459037,
+          0.4353204424540149
+        ]
+      }
+    },
+    "44": {
+      "rmse": 15.302874565124512,
+      "rmse_capped": 13.9810209274292,
+      "sweep": {
+        "neighbour_cheaper_than_const": 4,
+        "neighbour_equal_const": 0,
+        "neighbour_cheaper_than_tuned": 11,
+        "const_cheaper_than_tuned": 12,
+        "neighbour_vs_const_median_pct": 71.3316822804889,
+        "costly_failure_loss_vs_tuned_pct_range": [
+          101.71428571428574,
+          260.1694915254237
+        ],
+        "costly_settings": 8,
+        "neighbour_cheaper_than_fixed_rule": 14,
+        "neighbour_cheaper_than_cascade": 8
+      },
+      "retrieval": {
+        "learned_state": {
+          "neighbour_mean_rmse": 16.122159957885742,
+          "median_sigma": 9.946653366088867,
+          "rs_spread_error": -0.322371580033167,
+          "actions": [
+            76,
+            10,
+            12,
+            2
+          ],
+          "failures": 3,
+          "discarded": 301.0,
+          "cost": 4360.0,
+          "cost_with_life": 4480.4
+        },
+        "window_statistics": {
+          "neighbour_mean_rmse": 16.917150497436523,
+          "median_sigma": 10.439950942993164,
+          "rs_spread_error": -0.2923321102086671,
+          "actions": [
+            65,
+            8,
+            12,
+            15
+          ],
+          "failures": 0,
+          "discarded": 850.0,
+          "cost": 2030.0,
+          "cost_with_life": 2370.0
+        },
+        "learned_vs_statistics_cost_ci95": [
+          -296.19859593525024,
+          25.36740178991359
+        ]
+      },
+      "partial_spread_error_given_prediction": {
+        "rho": 0.2347762070974963,
+        "ci95": [
+          0.03398961501122936,
+          0.42241752231086055
+        ]
+      }
+    },
+    "45": {
+      "rmse": 15.420735359191895,
+      "rmse_capped": 13.887849807739258,
+      "sweep": {
+        "neighbour_cheaper_than_const": 3,
+        "neighbour_equal_const": 0,
+        "neighbour_cheaper_than_tuned": 1,
+        "const_cheaper_than_tuned": 12,
+        "neighbour_vs_const_median_pct": 83.33811193860217,
+        "costly_failure_loss_vs_tuned_pct_range": [
+          39.248826291079794,
+          825.2650176678445
+        ],
+        "costly_settings": 8,
+        "neighbour_cheaper_than_fixed_rule": 13,
+        "neighbour_cheaper_than_cascade": 7
+      },
+      "retrieval": {
+        "learned_state": {
+          "neighbour_mean_rmse": 16.01388168334961,
+          "median_sigma": 9.808429718017578,
+          "rs_spread_error": -0.3505501066625638,
+          "actions": [
+            72,
+            16,
+            9,
+            3
+          ],
+          "failures": 1,
+          "discarded": 382.0,
+          "cost": 2522.5,
+          "cost_with_life": 2675.2999999999993
+        },
+        "window_statistics": {
+          "neighbour_mean_rmse": 16.917150497436523,
+          "median_sigma": 10.439950942993164,
+          "rs_spread_error": -0.22987167678374323,
+          "actions": [
+            67,
+            10,
+            8,
+            15
+          ],
+          "failures": 0,
+          "discarded": 736.0,
+          "cost": 1910.0,
+          "cost_with_life": 2204.4000000000005
+        },
+        "learned_vs_statistics_cost_ci95": [
+          -148.1498652718339,
+          27.428563150365058
+        ]
+      },
+      "partial_spread_error_given_prediction": {
+        "rho": 0.2302370012413166,
+        "ci95": [
+          0.044887645606797415,
+          0.41221067764005126
+        ]
+      }
+    },
+    "46": {
+      "rmse": 15.424222946166992,
+      "rmse_capped": 14.166704177856445,
+      "sweep": {
+        "neighbour_cheaper_than_const": 22,
+        "neighbour_equal_const": 0,
+        "neighbour_cheaper_than_tuned": 21,
+        "const_cheaper_than_tuned": 7,
+        "neighbour_vs_const_median_pct": -12.244753244071983,
+        "costly_failure_loss_vs_tuned_pct_range": [
+          -9.814967481908932,
+          9.277515192437512
+        ],
+        "costly_settings": 8,
+        "neighbour_cheaper_than_fixed_rule": 19,
+        "neighbour_cheaper_than_cascade": 26
+      },
+      "retrieval": {
+        "learned_state": {
+          "neighbour_mean_rmse": 15.736001014709473,
+          "median_sigma": 10.257923126220703,
+          "rs_spread_error": -0.426066606660666,
+          "actions": [
+            71,
+            14,
+            13,
+            2
+          ],
+          "failures": 0,
+          "discarded": 437.0,
+          "cost": 1637.5,
+          "cost_with_life": 1812.3
+        },
+        "window_statistics": {
+          "neighbour_mean_rmse": 16.917150497436523,
+          "median_sigma": 10.439950942993164,
+          "rs_spread_error": -0.31178011335307854,
+          "actions": [
+            64,
+            6,
+            9,
+            21
+          ],
+          "failures": 0,
+          "discarded": 929.0,
+          "cost": 2107.5,
+          "cost_with_life": 2479.1
+        },
+        "learned_vs_statistics_cost_ci95": [
+          10.440022318698789,
+          35.434429198540755
+        ]
+      },
+      "partial_spread_error_given_prediction": {
+        "rho": 0.29666095589127367,
+        "ci95": [
+          0.12646147117364157,
+          0.44448110315108513
+        ]
+      }
+    }
+  }
+}

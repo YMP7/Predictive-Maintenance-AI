@@ -41,8 +41,8 @@ CHECKPOINTS = {"paper": (MODELS / "best_model_original.pt", 46),
 
 
 # ---------------------------------------------------------------- data + retrieval
-def load_data():
-    tr, te = CMAPSSAdapter(subset="FD001", split="train"), CMAPSSAdapter(subset="FD001", split="test")
+def load_data(subset="FD001", adapter=CMAPSSAdapter):
+    tr, te = adapter(subset=subset, split="train"), adapter(subset=subset, split="test")
     tr.connect(); te.connect()
     Xte, yte = [], []
     for mid in sorted(te.machine_ids):
@@ -80,10 +80,11 @@ def encode(ckpt, Xte, Xtr):
 
 
 def neighbors(z_q, z_mem, y_mem):
-    """k=10 cosine neighbors from the training memory (queries are never in it, see load_data)."""
+    """k=10 cosine neighbors from the training memory (queries are never in it, see load_data).
+    Labels are clipped at CAP, as trained, sampled and stored by scripts/populate_amkb.py."""
     d = cdist(z_q, z_mem, metric="cosine")
     idx = np.argsort(d, axis=1)[:, :K]
-    return np.take_along_axis(d, idx, axis=1), y_mem[idx]
+    return np.take_along_axis(d, idx, axis=1), np.minimum(y_mem[idx], CAP)
 
 
 # ---------------------------------------------------------------- cost model
