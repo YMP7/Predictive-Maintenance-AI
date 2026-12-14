@@ -43,28 +43,28 @@ gousepasha@mlrinstitutions.ac.in
 :::
 
 ::: {custom-style="Abstract"}
-***Abstract*—A remaining-useful-life (RUL) estimate does not tell an operator what to do or why to believe it. ATLAS is a predictive-maintenance platform that adds both to a RUL predictor. It retrieves labeled run-to-failure cases that resemble the machine at hand, cites them, takes the spread of their labels as uncertainty and ranks four maintenance actions by simulated cost. We tested the parts one at a time on NASA C-MAPSS FD001, which is itself simulated, with illustrative costs. Several did not beat a simpler alternative. On all five training seeds the decision graph costs 7–216% more than a threshold rule tuned on held-out engines. Replacing the neighbor spread with one constant set from validation residuals raises cost on three seeds, none significantly, and removes the lead-time failures on the other two, where neighbors agreed closely on a wrong value. The retrieval-based confidence score ranks errors about as well as the predicted RUL itself. Gradient boosting on window statistics predicts more accurately than our attention LSTM (RMSE 14.18 against 15.22). Sensor rankings from occlusion lose much of their advantage on C-MAPSS when tested with noise or channel swaps instead. We report where each part helped, where it failed and which development defects we had to guard against.**
+***Abstract*—A remaining-useful-life (RUL) estimate does not tell an operator what to do or why to believe it. ATLAS is a predictive-maintenance platform that adds both to a RUL predictor. It retrieves labeled run-to-failure cases that resemble the machine at hand, cites them, takes the spread of their labels as uncertainty and ranks four maintenance actions by simulated cost. We tested the parts one at a time on NASA C-MAPSS FD001, which is itself simulated, with illustrative costs. Several did not reliably beat a simpler alternative. Across five training seeds the decision graph costs from 4% less to 175% more than a threshold rule tuned on held-out engines, and no interval favors it. Replacing the neighbor spread with one constant set from validation residuals raises cost significantly on three seeds, and removes the lead-time failures on the other two, where neighbors agreed closely on a wrong value. The intervals built from that spread are too narrow, covering 78% of units at nominal 90%. The retrieval-based confidence score ranks errors about as well as the predicted RUL itself. Gradient boosting on window statistics predicts more accurately than our attention LSTM (RMSE 14.18 against 15.22). Sensor rankings from occlusion lose much of their advantage on C-MAPSS when tested with noise or channel swaps instead. We also list the development defects we had to guard against.**
 
 ***Index Terms*—predictive maintenance, remaining useful life, explainable AI, decision support, maintenance cost, industrial IoT.**
 :::
 
 # Introduction
 
-Unplanned equipment failure is costly, and many predictive-maintenance (PdM) systems stop at an RUL estimate or a threshold alarm. An operator is left to decide what to do about the estimate, given its uncertainty and the cost of acting too early or too late, and whether to trust it at all. RUL work on benchmarks such as NASA C-MAPSS [1] mostly pursues point accuracy [2]–[5]. A second line of work plans maintenance from prognostics [6]–[10]. ATLAS joins the two and adds something an operator can check, namely the historical cases behind an estimate.
+Unplanned equipment failure is costly, and many predictive-maintenance (PdM) systems stop at an RUL estimate or a threshold alarm. That leaves the operator to decide whether to trust the estimate and what to do about it, given its uncertainty and the cost of acting too early or too late. RUL work on benchmarks such as NASA C-MAPSS [1] mostly pursues point accuracy [2]–[5]. A second line of work plans maintenance from prognostics [6]–[10]. ATLAS joins the two and lets an operator check the historical cases behind an estimate.
 
-One architecture predicts RUL, grounds each prediction in labeled historical cases and ranks maintenance actions by simulated expected cost. Machines connect through adapters, and each domain has its own encoder weights and memory. RUL and maintenance decisions exist only for assets with run-to-failure data (C-MAPSS and a simulated pump). We used the integrated system to ask what each part is worth, and we contribute these findings:
+One architecture predicts RUL, grounds each prediction in labeled historical cases and ranks maintenance actions by simulated expected cost. Machines connect through adapters, and each domain has its own encoder weights and memory. RUL and maintenance decisions exist only for assets with run-to-failure data (C-MAPSS and a simulated pump). We used the integrated system to test what each part is worth, and found the following:
 
-1. The label spread of retrieved neighbors is a fragile uncertainty for decisions. It is slightly cheaper than a constant spread on three training seeds and causes lead-time failures on two, where neighbors agree on a value that is too high.
-2. A threshold rule tuned on the same predictions costs less than the Monte Carlo decision graph at the main cost setting on every seed.
+1. The label spread of retrieved neighbors is a fragile uncertainty for decisions. It is cheaper than a constant spread on three training seeds and causes lead-time failures on the other two, where neighbors agree on a value that is too high.
+2. The Monte Carlo decision graph does not reliably beat a threshold rule tuned on the same predictions. At the main cost setting it is slightly cheaper on two seeds, slightly costlier on one and far costlier on two.
 3. A confidence score built from retrieval ranks errors about as well as the predicted RUL, and its similarity term does not help.
 4. A deletion test that reuses the attribution method's own perturbation can overstate how well a sensor ranking holds.
 5. Nearly all defects logged while building the pipeline produced plausible numbers by the wrong method. We list examples with the guard for each.
 
-We claim neither state-of-the-art RUL accuracy, nor a cost advantage over a tuned threshold rule, nor validation on real run-to-failure data: C-MAPSS is simulated [1], as is our pump data.
+We do not claim state-of-the-art RUL accuracy, a cost advantage over a tuned threshold rule or validation on real run-to-failure data. C-MAPSS is simulated [1], and so is our pump data.
 
 # Literature Review
 
-**RUL prediction.** C-MAPSS [1] is the standard turbofan benchmark and defines the asymmetric prognostics and health management (PHM) score. On its FD001 subset a long short-term memory (LSTM) network reports a root-mean-square error (RMSE) of 16.14 [2]. A later convolutional network reports 12.61 [3] and an attention LSTM 12.33 [5]. Attention-based deep models are a common design [4], and transformers have been applied to the newer N-CMAPSS data [11]. Our predictor is a plain LSTM with additive attention [12]; this paper is about what happens after it.
+**RUL prediction.** C-MAPSS [1] is the standard turbofan benchmark and defines the asymmetric prognostics and health management (PHM) score. On its FD001 subset a long short-term memory (LSTM) network reports a root-mean-square error (RMSE) of 16.14 [2]. A later convolutional network reports 12.61 [3] and an attention LSTM 12.33 [5]. Attention-based deep models are a common design [4], and transformers have been applied to the newer N-CMAPSS data [11]. Our predictor is a plain LSTM with additive attention [12]; this paper studies the steps that follow it.
 
 **Decisions from prognostics.** Mitici *et al.* [7] estimate a RUL distribution with a convolutional network and Monte Carlo dropout, optimize replacement times for one or several engines and report 53% lower cost than time-based maintenance. Lee and Mitici [8] give such a distribution to a deep reinforcement learning policy and report 29.3% lower total cost than replacing at the mean estimated RUL. Nguyen and Medjaher [6] turn LSTM prognostics into failure probabilities over several horizons, de Pater *et al.* [9] schedule an engine fleet from alarms on imperfect prognostics, and Özcan [10] couples interpretable ensemble prediction with maintenance scheduling. As a planner ATLAS is simpler than these: it picks one of four actions for one unit, from a Gaussian whose spread comes from retrieved cases.
 
@@ -102,7 +102,7 @@ Experiences are stored in a pgvector index with domain, machine id, cycle, the 3
 
 $$d(z_q,z_i)=1-\frac{z_q\cdot z_i}{\lVert z_q\rVert_2\,\lVert z_i\rVert_2}. \qquad (3)$$
 
-The $k=10$ nearest labeled neighbors are retrieved by default, excluding the query's own record. An explanation may cite only experiences with ground-truth labels, never the model's own predictions. Retrieval is partitioned by domain. In the FD001 experiments the memory holds the 20,631 windows of the 100 training engines and the queries are the last windows of the 100 test engines, so no test engine can retrieve its own history. A 16-d per-unit fingerprint of degradation slopes (Machine DNA) also supports similarity search between units; no reported result uses it.
+The $k=10$ nearest labeled neighbors are retrieved by default, excluding the query's own record. An explanation may cite only experiences with ground-truth labels, never the model's own predictions. Retrieval is partitioned by domain. In the FD001 experiments the memory holds the 20,631 windows of the 100 training engines and the queries are the last windows of the 100 test engines, so no test engine can retrieve its own history. Neighbor labels are clipped at 125 cycles, like the training targets and the simulated samples. A 16-d per-unit fingerprint of degradation slopes (Machine DNA) also supports similarity search between units; no reported result uses it.
 
 ## Explainability
 
@@ -110,7 +110,7 @@ Let $d_1,\dots,d_k$ be the cosine distances to the retrieved neighbors, $\bar s=
 
 $$\mathcal{C}=\bar s\cdot\frac{1}{1+\sigma^{2}}. \qquad (4)$$
 
-Because $\sigma^2$ is in cycles^2^ (the median $\sigma$ on the test set is 20.6 cycles), $\mathcal C$ is small (mean 0.035) and in effect a decreasing function of neighbor spread. It is a ranking score, not a probability. Attribution occludes one sensor channel over the whole window and ranks channels by the change in $\hat y$. A C-MAPSS channel is set to 0, its training minimum after min-max scaling; other domains use the training population mean. Explanation text is filled from a template.
+Because $\sigma^2$ is in cycles^2^ (the median $\sigma$ on the test set is 10.3 cycles), $\mathcal C$ is small (mean 0.053) and in effect a decreasing function of neighbor spread. It is a ranking score, not a probability. Attribution occludes one sensor channel over the whole window and ranks channels by the change in $\hat y$. A C-MAPSS channel is set to 0, its training minimum after min-max scaling; other domains use the training population mean. Explanation text is filled from a template.
 
 ## Monte Carlo Simulation and Decision Graph
 
@@ -130,7 +130,7 @@ so a cost tie favors the action less likely to fail. There is no separate hard s
 
 ## Learning Engine and Agent Safety Gate
 
-Retraining is batch and seeded. A candidate is promoted only if its validation RMSE is within 3% of the best model ever promoted, so the tolerance cannot compound across runs. In 24 gated runs across five domains (three epochs each, on copies of the shipped checkpoints), 14 candidates were promoted and 10 rejected. A language-model assistant can propose work orders only through a structured tool tied to a live alert and to an allowed action for its fault type. Every order needs role-checked human approval, and the agent cannot actuate a machine. Inferences, decisions, promotions and work orders are written to an append-only, hash-chained audit log.
+Retraining is batch and seeded. A candidate is promoted only if its validation RMSE is within 3% of the best model ever promoted, so the tolerance cannot compound across runs. In 24 gated runs across five domains (three epochs each, on copies of the shipped checkpoints), 14 candidates were promoted and 10 rejected. A language-model assistant can propose work orders only through a structured tool. For High and Critical urgency, which the assistant itself chooses, the tool also requires a recent matching alert and an allowed action for the fault type. Every order needs role-checked human approval, and the agent cannot actuate a machine. Inferences, decisions, promotions and work orders are written to an append-only, hash-chained audit log.
 
 # Experimental Setup
 
@@ -182,29 +182,28 @@ Table I gives test-set accuracy. Attention lowers the variation of the PHM score
 | Fixed (< 30) | 76/0/0/24 | 2 | 424 | 3,440 | 3,610 |
 | Cascade (30/60) | 65/11/0/24 | 0 | 845 | 2,045 | 2,383 |
 | Tuned (10/20/45) | 70/17/8/5 | 0 | 470 | 1,695 | 1,883 |
-| ATLAS, neighbor $\sigma$ | 68/14/13/5 | 0 | 718 | 1,817.50 | 2,104.70 |
+| ATLAS, neighbor $\sigma$ | 71/14/13/2 | 0 | 437 | 1,637.50 | 1,812.30 |
 | ATLAS, constant $\sigma$ | 66/2/5/27 | 0 | 870 | 2,017.50 | 2,365.50 |
-| ATLAS, life-aware | 71/14/13/2 | 0 | 437 | 1,637.50 | 1,812.30 |
 
-: TABLE III. Cost in \$ by Eq. (5) on each training seed, with lead-time failures in parentheses where any occur. Min. $\sigma$: larger of the neighbor and constant values.
+: TABLE III. Cost in \$ by Eq. (5) on each training seed, with lead-time failures in parentheses where any occur.
 
-| Seed | Fixed | Cascade | Tuned | Neighbor $\sigma$ | Constant $\sigma$ | Min. $\sigma$ |
-|:--|:--|:--|:--|:--|:--|:--|
-| 42 | 2,560 (1) | 2,055 | 1,580 | 1,910 | 1,955 | 2,255 |
-| 43 | 6,260 (5) | 2,085 | 1,580 | 1,700 | 1,895 | 2,072.50 |
-| 44 | 7,200 (6) | 2,025 | 1,585 | 5,015 (3) | 1,777.50 | 2,432.50 |
-| 45 | 9,080 (8) | 2,015 | 1,635 | 3,060 (1) | 1,842.50 | 2,380 |
-| 46 | 3,440 (2) | 2,045 | 1,695 | 1,817.50 | 2,017.50 | 2,197.50 |
+| Seed | Fixed | Cascade | Tuned | Neighbor $\sigma$ | Constant $\sigma$ |
+|:--|:--|:--|:--|:--|:--|
+| 42 | 2,560 (1) | 2,055 | 1,580 | 1,610 | 1,955 |
+| 43 | 6,260 (5) | 2,085 | 1,580 | 1,522.50 | 1,895 |
+| 44 | 7,200 (6) | 2,025 | 1,585 | 4,360 (3) | 1,777.50 |
+| 45 | 9,080 (8) | 2,015 | 1,635 | 2,522.50 (1) | 1,842.50 |
+| 46 | 3,440 (2) | 2,045 | 1,695 | 1,637.50 | 2,017.50 |
 
-**Against threshold rules.** In Table II the fixed rule pays for 24 replacements at \$60 and for two units it continued at true RUL 28 and 29, at \$1,000 each, so the 47% saving of ATLAS against it rests on two units. Against the tuned rule ATLAS costs 7.2% more (95% CI: 5.8% less to 24.3% more), or 11.8% more once discarded life is charged. Table III shows the same on the other seeds: ATLAS saves 25–73% against the fixed rule but costs 7–216% more than the tuned rule. Against the cascade it saves 7–18% on seeds 42, 43 and 46 and costs 148% and 52% more on seeds 44 and 45. Over the 30 sweep settings on the ablation checkpoint it beats the tuned rule in 12, the fixed rule in 18 and the cascade in 22. Where failure is expensive ($C_f\geq2000$ and $\tau(\text{continue})\geq20$, eight settings with both values of $C_\ell$) it costs 4–59% more than the tuned rule.
+**Against threshold rules.** In Table II the fixed rule pays for 24 replacements at \$60 and for two units it continued at true RUL 28 and 29, at \$1,000 each, so the 52% saving of ATLAS against it rests on two units. Against the tuned rule ATLAS costs 3.4% less (95% CI: 0.4% more to 10.9% less), or 3.8% less once discarded life is charged (95% CI: 0.9% more to 12.0% less). Table III shows that this does not hold across seeds. ATLAS saves 37–76% against the fixed rule, but against the tuned rule it ranges from 3.6% less (seed 43) to 175% more (seed 44). No interval favors it, and on seed 42, where it costs 1.9% more, the interval excludes zero. Against the cascade it saves 20–27% on seeds 42, 43 and 46 and costs 115% and 25% more on seeds 44 and 45. Over the 30 sweep settings on the ablation checkpoint it beats the tuned rule in 21, the fixed rule in 19 and the cascade in 26. Where failure is expensive ($C_f\geq2000$ and $\tau(\text{continue})\geq20$, eight settings with both values of $C_\ell$) it ranges from 10% less to 9% more than the tuned rule.
 
 The two policies need different labeled data. The tuned rule needs a predictor trained on run-to-failure trajectories, plus held-out labeled engines on which to fit its thresholds. The decision graph fits no threshold and takes stated costs and lead times, but it needs run-to-failure trajectories both to train its predictor and to fill the memory that supplies $\sigma$.
 
-**Life-aware cost.** Re-optimized with the discarded-life charge, ATLAS costs 3.8% less than the tuned rule with that charge (95% CI: 0.9% more to 12.0% less). It also costs \$180 less than plain ATLAS by Eq. (5) itself. The difference is exactly three units (true RUL 66, 87 and 128) that plain ATLAS replaced and the life-aware policy left running. Their neighbors disagreed widely ($\sigma$ of 53–67 cycles). Under Eq. (5) an early replacement costs only \$60, so continuing loses once the sampled probability of failing within 30 cycles passes about 6%, which such a spread easily does. The excess is specific to these units: averaged over all 100, the sampled probability is 0.25, matching the 25 units that did fail within 30 cycles.
+**Life-aware cost.** Re-optimizing the decision graph with the discarded-life charge inside its expected cost changes no decision on the ablation checkpoint. The sampled probability of failing within 30 cycles averages 0.24 over all 100 units, close to the 25 units that did fail within 30 cycles.
 
-**Does the neighbor spread help?** On seeds 42, 43 and 46 the neighbor spread is 2–10% cheaper than the constant, and no interval excludes zero. On seeds 44 and 45 it costs 2.8 and 1.7 times as much (the seed-44 interval excludes zero). Over the sweep on the ablation checkpoint it is cheaper in 16 of 30 settings. The failures on seeds 44 and 45 are units whose neighbors agreed. On seed 44 three units were predicted at about 34 cycles with $\sigma$ between 1.4 and 2.5, and their true RUL was 21–29. On seed 45 one unit was predicted at 15 with $\sigma=1.3$ and had 10 cycles left. Retrieval in the predictor's own latent space can repeat the predictor's mistake with apparent certainty.
+**Effect of the neighbor spread.** On seeds 42, 43 and 46 the neighbor spread is 18–20% cheaper than the constant, and each interval excludes zero. On seeds 44 and 45 it costs 2.5 and 1.4 times as much (neither interval excludes zero). Over the sweep on the ablation checkpoint it is cheaper in 22 of 30 settings. The failures on seeds 44 and 45 are units whose neighbors agreed. On seed 44 three units were predicted at about 34 cycles with $\sigma$ between 1.4 and 2.5, and their true RUL was 21–29. On seed 45 one unit was predicted at 15 with $\sigma=1.3$ and had 10 cycles left. Retrieval in the predictor's own latent space can repeat the predictor's mistake with apparent certainty.
 
-A floor on the estimate does not repair this: ATLAS already never continues a unit predicted below 30 cycles, so such a rule changes no action on any checkpoint. A floor on the spread (Min. $\sigma$ in Table III) does remove every failure. We chose it after seeing these results, so it needs a fresh test, and it costs more than the constant alone on all five seeds because it keeps the wide spreads that trigger early replacement. The constant matters too: between 5 and 40 cycles its cost on the ablation checkpoint ranges from \$1,615 to \$2,872.50, which is why we fix it from validation residuals and not from test outcomes.
+A floor on the estimate does not repair this: ATLAS already never continues a unit predicted below 30 cycles, so such a rule changes no action on any checkpoint. A floor on the spread, taking the larger of the neighbor and constant values, does remove every failure, but it then costs the same as the constant alone on all five seeds. We chose it after seeing these results. The choice of constant also affects cost. Between 5 and 40 cycles its cost on the ablation checkpoint ranges from \$1,615 to \$2,872.50, which is why we fix it from validation residuals and not from test outcomes.
 
 On the 10 near-failure units of the ablation checkpoint (true RUL ≤ 15), ATLAS acted urgently on 9 and the cascade on 10; the remaining unit (true RUL 14) was scheduled soon with a 4-cycle margin.
 
@@ -214,26 +213,26 @@ On the 10 near-failure units of the ablation checkpoint (true RUL ≤ 15), ATLAS
 
 | Score | Ablation checkpoint | Seeds 42–46 |
 |:--|:--|:--|
-| $\mathcal C$, Eq. (4) | −0.51 \[−0.66, −0.33\] | −0.45 ± 0.04 |
-| Neighbor spread only ($-\sigma$) | −0.51 \[−0.66, −0.33\] | −0.45 ± 0.04 |
+| $\mathcal C$, Eq. (4) | −0.43 \[−0.58, −0.25\] | −0.37 ± 0.04 |
+| Neighbor spread only ($-\sigma$) | −0.43 \[−0.58, −0.25\] | −0.37 ± 0.04 |
 | Similarity only ($\bar s$) | +0.47 \[0.28, 0.63\] | +0.42 ± 0.04 |
 | Prediction only ($-\hat y$, no memory) | −0.45 \[−0.61, −0.26\] | −0.43 ± 0.04 |
 
-Table IV shows that confidence falls as error rises, but its ranking is that of neighbor spread alone. The predicted RUL ranks errors almost as well: the difference in $r_s$ is −0.06 (95% CI: −0.17 to 0.04), and the interval includes zero on every checkpoint. The similarity term is close to 1 for all units and on its own points the wrong way. The Gaussian intervals cover the true RUL for 63%, 85%, 87% and 91% of units at nominal 50%, 80%, 90% and 95%, so neither the score nor the intervals are calibrated. A split-conformal interval, $\hat y \pm q$ with $q=22.0$ cycles taken from the 20 held-out FD001 training engines, covers 85% of test units at nominal 90% (95% CI: 76.7 to 90.7; mean width 42.8 cycles). It falls short because calibration windows span whole capped lives while test windows end at truncation.
+Table IV shows that confidence falls as error rises, but its ranking is that of neighbor spread alone. The predicted RUL ranks errors at least as well: the difference in $r_s$ is +0.02 (95% CI: −0.14 to 0.19), and the interval includes zero on every checkpoint. The similarity term is close to 1 for all units and on its own points the wrong way. The Gaussian intervals cover the true RUL for 41%, 71%, 78% and 85% of units at nominal 50%, 80%, 90% and 95%. They are too narrow, and neither the score nor the intervals are calibrated. A split-conformal interval, $\hat y \pm q$ with $q=22.0$ cycles taken from the 20 held-out FD001 training engines, covers 85% of test units at nominal 90% (95% CI: 76.7 to 90.7; mean width 42.8 cycles). It falls short because calibration windows span whole capped lives while test windows end at truncation.
 
-: TABLE V. One recommendation (test unit 32), chosen before looking at outcomes as the unit of median neighbor spread among the 32 that ATLAS sends to maintenance.
+: TABLE V. One recommendation (test unit 93), chosen before looking at outcomes as the unit of median neighbor spread among the 29 that ATLAS sends to maintenance.
 
-| Estimate | 29.0 cycles, $\sigma=4.2$ |
+| Estimate | 23.7 cycles, $\sigma=3.6$ |
 |:--|:--|
-| Confidence | 17th highest of 100 units |
-| Cited cases (3 of 10) | engine 90 at cycle 133 (RUL 21); engine 57 at cycle 108 (RUL 29); engine 43 at cycle 172 (RUL 35) |
-| All 10 labels | 21 to 35 cycles, mean 27.3 |
-| Top sensors | T24, Ps30 and Nc; occluding one raises the estimate by 29.2, 25.7 and 25.0 cycles |
-| Expected cost | continue \$615 ($p_f=0.62$); soon \$55; now \$57.50; replace \$60 |
+| Confidence | 20th highest of 100 units |
+| Cited cases (3 of 10) | engine 91 at cycle 115 (RUL 20); engine 49 at cycle 193 (RUL 22); engine 62 at cycle 161 (RUL 19) |
+| All 10 labels | 19 to 28 cycles, mean 23.4 |
+| Top sensors | Ps30, T24 and BPR; occluding one raises the estimate by 38.7, 35.6 and 23.6 cycles |
+| Expected cost | continue \$950 ($p_f=0.95$); soon \$55; now \$57.50; replace \$60 |
 | Recommendation | schedule maintenance soon |
-| True RUL (afterwards) | 21 cycles |
+| True RUL (afterwards) | 20 cycles |
 
-Table V shows what an operator receives. The software prints the raw score with a coarse label, which reads "Low" here (0.053) although the unit ranks 17th of 100, so a rank or band is the better display. Every explanation cites labeled cases by construction. That is not evidence that the explanation is useful, and we ran no user study.
+Table V shows what an operator receives. The software prints the raw score with a coarse label, which reads "Low" here (0.072) although the unit ranks 20th of 100, so a rank or band is the better display. Every explanation cites labeled cases by construction. That is not evidence that the explanation is useful, and we ran no user study.
 
 : TABLE VI. Attribution test: percentage of test cases where perturbing the $k$ top-ranked sensors moves $\hat y$ more than perturbing random sensors, shown for $k=2$ and $k=3$.
 
@@ -257,15 +256,15 @@ Per C-MAPSS request on CPU only (mean over 100 trials, $k=5$), the world model t
 
 ## Development Defects and Guards
 
-We logged defects as we found them; this is a record of practice, not a controlled study. Nearly all gave a plausible result computed by the wrong method. The register holds 13 defects and 2 near-misses. Six examples, each with its guard, are: a ReLU output head that zeroed RUL for some initializations (a one-off multi-seed diagnostic); cosine distance used as similarity, which inverted confidence (a near-identical-neighbor test); an alphabetical tie-break that favored inaction (a tie-break order test); cross-domain distances that tracked padded dimensions (a transfer-study unit test); a live API that used untrained fallback encoders (a trained flag and test); and path traversal in static file serving (traversal-payload tests). Outside the register we found scoring of all windows instead of the last per unit (baseline RMSE 48.8 instead of 15.4), mixed clipped and raw RUL scales, and retrieval returning the query itself. Later we found that the manuscript described a safety override the code lacks, that live laptop, phone and server windows reached their models in alphabetical rather than training column order, and that C-MAPSS retraining scored its gate on differently scaled data from what the served model receives. The live phone bridge added five: current in µA read as mA; the string "UNPLUGGED" read as charging; placeholder values from a failed read shown as live; a name query that returned the uncalibrated accelerometer; and serialized phone calls that queued past the timeout and fell back to simulation without notice. The queueing fix was checked only on the device.
+We logged defects as we found them; this is a record of practice, not a controlled study. Nearly all gave a plausible result computed by the wrong method. The register holds 13 defects and 2 near-misses. Six examples, each with its guard, are: a ReLU output head that zeroed RUL for some initializations (a one-off multi-seed diagnostic); cosine distance used as similarity, which inverted confidence (a near-identical-neighbor test); an alphabetical tie-break that favored inaction (a tie-break order test); cross-domain distances that tracked padded dimensions (a transfer-study unit test); a live API that used untrained fallback encoders (a trained flag and test); and path traversal in static file serving (traversal-payload tests). Outside the register we found scoring of all windows instead of the last per unit (baseline RMSE 48.8 instead of 15.4), mixed clipped and raw RUL scales, and retrieval returning the query itself. Later we found that the manuscript described a safety override the code lacks, that live laptop, phone and server windows reached their models in alphabetical rather than training column order, and that C-MAPSS retraining scored its gate on differently scaled data from what the served model receives. The evaluation had also taken neighbor variance over unclipped labels while training, sampling and the live memory used clipped ones, which doubled the median $\sigma$. The live phone bridge added five: current in µA read as mA; the string "UNPLUGGED" read as charging; placeholder values from a failed read shown as live; a name query that returned the uncalibrated accelerometer; and serialized phone calls that queued past the timeout and fell back to simulation without notice. The queueing fix was checked only on the device.
 
 # Limitations and Threats to Validity
 
-Only FD001 is used, so we do not know whether the threshold-rule comparison holds with several operating conditions (FD002–FD004). All run-to-failure data are simulated and compute telemetry is synthetic. Costs, lead times and urgency multipliers are illustrative. ATLAS decides one unit at a time and does not schedule crews or downtime shared between units. Domains share code and architecture but not weights, and we did not compare against a single model conditioned on the domain. Confidence is not compared with Monte Carlo dropout or ensembles, and the conformal interval exists for C-MAPSS only. There is no hard safety override, the domain encoders have one seed each and the agent's grounding checks structure, not the truth of free text; human approval is the final barrier.
+Results are reported for FD001 only, so the paper does not show whether the threshold-rule comparison holds with several operating conditions (FD002–FD004). All run-to-failure data are simulated and compute telemetry is synthetic. Costs, lead times and urgency multipliers are illustrative. ATLAS decides one unit at a time and does not schedule crews or downtime shared between units. Domains share code and architecture but not weights, and we did not compare against a single model conditioned on the domain. Confidence is not compared with Monte Carlo dropout or ensembles, and the conformal interval exists for C-MAPSS only. There is no hard safety override, the domain encoders have one seed each and the agent's grounding checks structure, not the truth of free text; human approval is the final barrier.
 
 # Conclusion and Future Work
 
-ATLAS turns a RUL estimate into cited cases, a confidence rank and a costed recommendation, and testing its parts showed that each link is easier to build than to justify. The retrieved cases give an operator something to check, although we have not tested whether that helps anyone. Their label spread is a weak basis for decisions on its own: when neighbors agree on a wrong value, the policy leaves a failing unit running. A tuned threshold rule is cheaper on every seed, and a simpler regressor predicts better than our LSTM. Next we plan an uncertainty that cannot collapse when neighbors agree, a fresh test of the spread floor on FD002–FD004, and real cost, lead-time and run-to-failure data.
+ATLAS turns a RUL estimate into cited cases, a confidence rank and a costed recommendation. When we tested the parts one at a time, several did not reliably beat a simpler alternative. The retrieved cases give an operator something to check, although we have not tested whether that helps anyone. Their label spread is a weak basis for decisions on its own: when neighbors agree on a wrong value, the policy leaves a failing unit running, and its intervals are too narrow. The graph has no reliable advantage over a tuned threshold rule, and a simpler regressor predicts better than our LSTM. Next we plan an uncertainty that is calibrated and cannot collapse when neighbors agree, a pre-specified comparison on FD002–FD004, and real cost, lead-time and run-to-failure data.
 
 # Code and Data Availability {.unnumbered}
 

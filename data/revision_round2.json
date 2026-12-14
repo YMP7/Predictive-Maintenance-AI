@@ -3,19 +3,19 @@
     "paper": {
       "sigma": {
         "sigma_residual": 13.374360084533691,
-        "sigma_median_spread": 20.609638214111328,
+        "sigma_median_spread": 10.257923126220703,
         "policies": {
           "neighbour": {
             "actions": [
-              68,
+              71,
               14,
               13,
-              5
+              2
             ],
             "failures": 0,
-            "discarded": 718.0,
-            "cost": 1817.5,
-            "cost_with_life": 2104.7
+            "discarded": 437.0,
+            "cost": 1637.5,
+            "cost_with_life": 1812.3
           },
           "neighbour_life_aware": {
             "actions": [
@@ -31,15 +31,15 @@
           },
           "neighbour_min_residual": {
             "actions": [
-              63,
+              66,
               2,
               5,
-              30
+              27
             ],
             "failures": 0,
-            "discarded": 1151.0,
-            "cost": 2197.5,
-            "cost_with_life": 2657.899999999999
+            "discarded": 870.0,
+            "cost": 2017.5,
+            "cost_with_life": 2365.5
           },
           "neighbour_min_residual_life_aware": {
             "actions": [
@@ -79,27 +79,27 @@
           },
           "const_median_spread": {
             "actions": [
-              65,
-              0,
-              4,
-              31
+              70,
+              1,
+              6,
+              23
             ],
             "failures": 0,
-            "discarded": 943.0,
-            "cost": 2090.0,
-            "cost_with_life": 2467.1999999999994
+            "discarded": 636.0,
+            "cost": 1780.0,
+            "cost_with_life": 2034.4000000000005
           },
           "const_median_spread_life_aware": {
             "actions": [
-              65,
-              1,
+              70,
+              4,
               3,
-              31
+              23
             ],
             "failures": 0,
-            "discarded": 936.0,
-            "cost": 2087.5,
-            "cost_with_life": 2461.8999999999996
+            "discarded": 615.0,
+            "cost": 1772.5,
+            "cost_with_life": 2018.5000000000002
           }
         },
         "grid": {
@@ -189,37 +189,37 @@
           }
         },
         "neighbour_vs_const_residual_ci95": [
-          -6.6619198439754035,
-          24.64842181854676
+          8.586527171926878,
+          30.177241754767994
         ],
         "neighbour_vs_const_median_spread_ci95": [
-          -3.2531492897346554,
-          27.755771468413677
+          4.38436257554683,
+          14.781999309987922
         ]
       },
       "tail": {
-        "mean_predicted": 0.24622,
+        "mean_predicted": 0.23552999999999996,
         "observed": 0.25,
         "wide_spread": {
           "n": 50,
-          "predicted": 0.02226,
+          "predicted": 0.002,
           "observed": 0.0
         },
         "narrow_spread": {
           "n": 50,
-          "predicted": 0.47018,
+          "predicted": 0.46906,
           "observed": 0.5
         },
         "units_over_30_cycles": {
           "n": 75,
-          "mean_predicted": 0.036039999999999996
+          "mean_predicted": 0.02178666666666667
         }
       },
       "rs_diff": {
-        "diff": -0.05940594059405935,
+        "diff": 0.02351035103510357,
         "ci95": [
-          -0.17042098439985587,
-          0.03934212666490391
+          -0.14065480247977388,
+          0.19255214240737656
         ]
       },
       "baselines": {
@@ -261,27 +261,27 @@
         },
         "atlas": {
           "actions": [
-            68,
+            71,
             14,
             13,
-            5
+            2
           ],
           "failures": 0,
-          "discarded": 718.0,
-          "cost": 1817.5,
-          "cost_with_life": 2104.7
+          "discarded": 437.0,
+          "cost": 1637.5,
+          "cost_with_life": 1812.3
         },
         "atlas_floor": {
           "actions": [
-            68,
+            71,
             14,
             13,
-            5
+            2
           ],
           "failures": 0,
-          "discarded": 718.0,
-          "cost": 1817.5,
-          "cost_with_life": 2104.7
+          "discarded": 437.0,
+          "cost": 1637.5,
+          "cost_with_life": 1812.3
         }
       },
       "sweep": {
@@ -418,7 +418,7 @@
             "c_f": 1000,
             "tau": 30,
             "c_life": 0.0,
-            "neighbour": 1817.5,
+            "neighbour": 1637.5,
             "const": 2017.5,
             "tuned": 1695.0
           },
@@ -434,7 +434,7 @@
             "c_f": 2000,
             "tau": 15,
             "c_life": 0.0,
-            "neighbour": 3160.0,
+            "neighbour": 2980.0,
             "const": 1677.5,
             "tuned": 3090.0
           },
@@ -450,7 +450,7 @@
             "c_f": 2000,
             "tau": 20,
             "c_life": 0.0,
-            "neighbour": 1607.5,
+            "neighbour": 1310.0,
             "const": 1737.5,
             "tuned": 1365.0
           },
@@ -458,7 +458,7 @@
             "c_f": 2000,
             "tau": 20,
             "c_life": 0.4,
-            "neighbour": 1544.6000000000001,
+            "neighbour": 1363.4,
             "const": 1982.7000000000003,
             "tuned": 1481.0000000000002
           },
@@ -466,7 +466,7 @@
             "c_f": 2000,
             "tau": 30,
             "c_life": 0.0,
-            "neighbour": 2342.5,
+            "neighbour": 1752.5,
             "const": 2020.0,
             "tuned": 1695.0
           },
@@ -474,7 +474,7 @@
             "c_f": 2000,
             "tau": 30,
             "c_life": 0.4,
-            "neighbour": 2393.6999999999994,
+            "neighbour": 1881.8,
             "const": 2369.2,
             "tuned": 1883.0
           },
@@ -482,7 +482,7 @@
             "c_f": 4000,
             "tau": 15,
             "c_life": 0.0,
-            "neighbour": 5410.0,
+            "neighbour": 4990.0,
             "const": 1740.0,
             "tuned": 5090.0
           },
@@ -490,7 +490,7 @@
             "c_f": 4000,
             "tau": 15,
             "c_life": 0.4,
-            "neighbour": 5478.999999999999,
+            "neighbour": 5068.599999999999,
             "const": 1986.4,
             "tuned": 5179.199999999999
           },
@@ -498,7 +498,7 @@
             "c_f": 4000,
             "tau": 20,
             "c_life": 0.0,
-            "neighbour": 2025.0,
+            "neighbour": 1487.5,
             "const": 1855.0,
             "tuned": 1365.0
           },
@@ -506,7 +506,7 @@
             "c_f": 4000,
             "tau": 20,
             "c_life": 0.4,
-            "neighbour": 2352.3999999999996,
+            "neighbour": 1618.3999999999999,
             "const": 2144.2,
             "tuned": 1481.0000000000002
           },
@@ -514,7 +514,7 @@
             "c_f": 4000,
             "tau": 30,
             "c_life": 0.0,
-            "neighbour": 2765.0,
+            "neighbour": 1767.5,
             "const": 2080.0,
             "tuned": 1915.0
           },
@@ -522,19 +522,19 @@
             "c_f": 4000,
             "tau": 30,
             "c_life": 0.4,
-            "neighbour": 3198.7999999999993,
+            "neighbour": 1969.1000000000001,
             "const": 2447.5999999999995,
             "tuned": 2183.3999999999996
           }
         ],
-        "neighbour_cheaper_than_const": 16,
+        "neighbour_cheaper_than_const": 22,
         "neighbour_equal_const": 0,
-        "neighbour_cheaper_than_tuned": 12,
+        "neighbour_cheaper_than_tuned": 21,
         "const_cheaper_than_tuned": 7,
-        "neighbour_vs_const_median_pct": -2.7150172052696266,
+        "neighbour_vs_const_median_pct": -12.244753244071983,
         "costly_failure_loss_vs_tuned_pct_range": [
-          4.294395678595531,
-          58.838622552329454
+          -9.814967481908932,
+          9.277515192437512
         ],
         "costly_settings": 8
       }
@@ -542,55 +542,55 @@
     "seed42": {
       "sigma": {
         "sigma_residual": 12.142069816589355,
-        "sigma_median_spread": 18.73299217224121,
+        "sigma_median_spread": 9.802359580993652,
         "policies": {
           "neighbour": {
             "actions": [
-              67,
+              72,
               8,
               12,
-              13
+              8
             ],
             "failures": 0,
-            "discarded": 948.0,
-            "cost": 1910.0,
-            "cost_with_life": 2289.2000000000007
+            "discarded": 453.0,
+            "cost": 1610.0,
+            "cost_with_life": 1791.2
           },
           "neighbour_life_aware": {
             "actions": [
-              71,
+              72,
               8,
               12,
-              9
+              8
             ],
             "failures": 0,
-            "discarded": 549.0,
-            "cost": 1670.0,
-            "cost_with_life": 1889.6000000000001
+            "discarded": 453.0,
+            "cost": 1610.0,
+            "cost_with_life": 1791.2
           },
           "neighbour_min_residual": {
             "actions": [
-              62,
+              67,
               3,
               4,
-              31
+              26
             ],
             "failures": 0,
-            "discarded": 1321.0,
-            "cost": 2255.0,
-            "cost_with_life": 2783.3999999999996
+            "discarded": 826.0,
+            "cost": 1955.0,
+            "cost_with_life": 2285.3999999999996
           },
           "neighbour_min_residual_life_aware": {
             "actions": [
-              68,
+              69,
               3,
               2,
-              27
+              26
             ],
             "failures": 0,
-            "discarded": 795.0,
-            "cost": 1900.0,
-            "cost_with_life": 2218.0
+            "discarded": 699.0,
+            "cost": 1840.0,
+            "cost_with_life": 2119.6
           },
           "const_residual": {
             "actions": [
@@ -618,27 +618,27 @@
           },
           "const_median_spread": {
             "actions": [
-              65,
-              0,
-              4,
-              31
+              69,
+              2,
+              3,
+              26
             ],
             "failures": 0,
-            "discarded": 943.0,
-            "cost": 2090.0,
-            "cost_with_life": 2467.1999999999994
+            "discarded": 706.0,
+            "cost": 1842.5,
+            "cost_with_life": 2124.9
           },
           "const_median_spread_life_aware": {
             "actions": [
-              65,
-              0,
-              5,
-              30
+              70,
+              3,
+              2,
+              25
             ],
             "failures": 0,
-            "discarded": 940.0,
-            "cost": 2087.5,
-            "cost_with_life": 2463.4999999999995
+            "discarded": 649.0,
+            "cost": 1780.0,
+            "cost_with_life": 2039.6
           }
         },
         "grid": {
@@ -728,37 +728,37 @@
           }
         },
         "neighbour_vs_const_residual_ci95": [
-          -18.542716357566196,
-          19.10300727032385
+          6.7189811645726145,
+          30.18640142593013
         ],
         "neighbour_vs_const_median_spread_ci95": [
-          -11.927708144956645,
-          25.293660893130603
+          3.950498976992776,
+          23.231821435276444
         ]
       },
       "tail": {
-        "mean_predicted": 0.26198,
+        "mean_predicted": 0.24825000000000003,
         "observed": 0.25,
         "wide_spread": {
           "n": 50,
-          "predicted": 0.028360000000000003,
+          "predicted": 0.004700000000000001,
           "observed": 0.0
         },
         "narrow_spread": {
           "n": 50,
-          "predicted": 0.49560000000000004,
+          "predicted": 0.4918,
           "observed": 0.5
         },
         "units_over_30_cycles": {
           "n": 75,
-          "mean_predicted": 0.04284
+          "mean_predicted": 0.02453333333333333
         }
       },
       "rs_diff": {
-        "diff": 0.04966096609660969,
+        "diff": 0.09895723261239803,
         "ci95": [
-          -0.07321801871064874,
-          0.17928587101677113
+          -0.10844498755900435,
+          0.31800098233902957
         ]
       },
       "baselines": {
@@ -800,82 +800,82 @@
         },
         "atlas": {
           "actions": [
-            67,
+            72,
             8,
             12,
-            13
+            8
           ],
           "failures": 0,
-          "discarded": 948.0,
-          "cost": 1910.0,
-          "cost_with_life": 2289.2000000000007
+          "discarded": 453.0,
+          "cost": 1610.0,
+          "cost_with_life": 1791.2
         },
         "atlas_floor": {
           "actions": [
-            67,
+            72,
             8,
             12,
-            13
+            8
           ],
           "failures": 0,
-          "discarded": 948.0,
-          "cost": 1910.0,
-          "cost_with_life": 2289.2000000000007
+          "discarded": 453.0,
+          "cost": 1610.0,
+          "cost_with_life": 1791.2
         }
       }
     },
     "seed43": {
       "sigma": {
         "sigma_residual": 11.245882034301758,
-        "sigma_median_spread": 18.912059783935547,
+        "sigma_median_spread": 9.161221504211426,
         "policies": {
           "neighbour": {
             "actions": [
-              70,
+              73,
               15,
-              10,
-              5
+              9,
+              3
             ],
             "failures": 0,
-            "discarded": 631.0,
-            "cost": 1700.0,
-            "cost_with_life": 1952.4000000000003
+            "discarded": 338.0,
+            "cost": 1522.5,
+            "cost_with_life": 1657.7
           },
           "neighbour_life_aware": {
             "actions": [
-              72,
+              73,
               16,
               8,
-              4
+              3
             ],
             "failures": 0,
-            "discarded": 418.0,
-            "cost": 1580.0,
-            "cost_with_life": 1747.2000000000003
+            "discarded": 331.0,
+            "cost": 1520.0,
+            "cost_with_life": 1652.4
           },
           "neighbour_min_residual": {
             "actions": [
-              65,
+              68,
               3,
-              5,
-              27
+              4,
+              25
             ],
             "failures": 0,
-            "discarded": 1069.0,
-            "cost": 2072.5,
-            "cost_with_life": 2500.1
+            "discarded": 776.0,
+            "cost": 1895.0,
+            "cost_with_life": 2205.4
           },
           "neighbour_min_residual_life_aware": {
             "actions": [
-              70,
+              71,
               2,
               4,
-              24
+              23
             ],
             "failures": 0,
-            "discarded": 671.0,
-            "cost": 1780.0,
-            "cost_with_life": 2048.4000000000005
+            "discarded": 584.0,
+            "cost": 1720.0,
+            "cost_with_life": 1953.6
           },
           "const_residual": {
             "actions": [
@@ -903,27 +903,27 @@
           },
           "const_median_spread": {
             "actions": [
-              64,
-              0,
-              4,
-              32
+              71,
+              1,
+              10,
+              18
             ],
             "failures": 0,
-            "discarded": 993.0,
-            "cost": 2150.0,
-            "cost_with_life": 2547.1999999999994
+            "discarded": 576.0,
+            "cost": 1710.0,
+            "cost_with_life": 1940.4
           },
           "const_median_spread_life_aware": {
             "actions": [
-              65,
-              1,
-              6,
-              28
+              71,
+              2,
+              10,
+              17
             ],
             "failures": 0,
-            "discarded": 927.0,
-            "cost": 2080.0,
-            "cost_with_life": 2450.7999999999993
+            "discarded": 566.0,
+            "cost": 1705.0,
+            "cost_with_life": 1931.4
           }
         },
         "grid": {
@@ -1013,37 +1013,37 @@
           }
         },
         "neighbour_vs_const_residual_ci95": [
-          -7.931580078921083,
-          24.631721234883734
+          8.771585827313382,
+          31.83114436711841
         ],
         "neighbour_vs_const_median_spread_ci95": [
-          4.2972040550700505,
-          36.848909269158305
+          4.365527068038711,
+          20.733180373531397
         ]
       },
       "tail": {
-        "mean_predicted": 0.2354,
+        "mean_predicted": 0.22477999999999998,
         "observed": 0.25,
         "wide_spread": {
           "n": 50,
-          "predicted": 0.022840000000000003,
+          "predicted": 0.00268,
           "observed": 0.0
         },
         "narrow_spread": {
           "n": 50,
-          "predicted": 0.44795999999999997,
+          "predicted": 0.44687999999999994,
           "observed": 0.5
         },
         "units_over_30_cycles": {
           "n": 75,
-          "mean_predicted": 0.03398666666666667
+          "mean_predicted": 0.01982666666666667
         }
       },
       "rs_diff": {
-        "diff": -0.05347734773477342,
+        "diff": 0.04354035403540357,
         "ci95": [
-          -0.15924713577185548,
-          0.04358789830775173
+          -0.16653365566386114,
+          0.26105732285193795
         ]
       },
       "baselines": {
@@ -1085,46 +1085,46 @@
         },
         "atlas": {
           "actions": [
-            70,
+            73,
             15,
-            10,
-            5
+            9,
+            3
           ],
           "failures": 0,
-          "discarded": 631.0,
-          "cost": 1700.0,
-          "cost_with_life": 1952.4000000000003
+          "discarded": 338.0,
+          "cost": 1522.5,
+          "cost_with_life": 1657.7
         },
         "atlas_floor": {
           "actions": [
-            70,
+            73,
             15,
-            10,
-            5
+            9,
+            3
           ],
           "failures": 0,
-          "discarded": 631.0,
-          "cost": 1700.0,
-          "cost_with_life": 1952.4000000000003
+          "discarded": 338.0,
+          "cost": 1522.5,
+          "cost_with_life": 1657.7
         }
       }
     },
     "seed44": {
       "sigma": {
         "sigma_residual": 11.456677436828613,
-        "sigma_median_spread": 21.042163848876953,
+        "sigma_median_spread": 9.946653366088867,
         "policies": {
           "neighbour": {
             "actions": [
-              65,
+              76,
               10,
-              14,
-              11
+              12,
+              2
             ],
             "failures": 3,
-            "discarded": 1416.0,
-            "cost": 5015.0,
-            "cost_with_life": 5581.399999999998
+            "discarded": 301.0,
+            "cost": 4360.0,
+            "cost_with_life": 4480.4
           },
           "neighbour_life_aware": {
             "actions": [
@@ -1140,15 +1140,15 @@
           },
           "neighbour_min_residual": {
             "actions": [
-              59,
+              70,
               1,
-              9,
-              31
+              7,
+              22
             ],
             "failures": 0,
-            "discarded": 1748.0,
-            "cost": 2432.5,
-            "cost_with_life": 3131.699999999999
+            "discarded": 633.0,
+            "cost": 1777.5,
+            "cost_with_life": 2030.7000000000003
           },
           "neighbour_min_residual_life_aware": {
             "actions": [
@@ -1188,27 +1188,27 @@
           },
           "const_median_spread": {
             "actions": [
-              63,
-              1,
-              4,
-              32
+              71,
+              2,
+              8,
+              19
             ],
             "failures": 0,
-            "discarded": 1042.0,
-            "cost": 2205.0,
-            "cost_with_life": 2621.7999999999993
+            "discarded": 572.0,
+            "cost": 1710.0,
+            "cost_with_life": 1938.8000000000002
           },
           "const_median_spread_life_aware": {
             "actions": [
-              65,
-              1,
-              4,
-              30
+              72,
+              2,
+              8,
+              18
             ],
             "failures": 0,
-            "discarded": 933.0,
-            "cost": 2085.0,
-            "cost_with_life": 2458.1999999999994
+            "discarded": 525.0,
+            "cost": 1650.0,
+            "cost_with_life": 1860.0000000000005
           }
         },
         "grid": {
@@ -1298,37 +1298,37 @@
           }
         },
         "neighbour_vs_const_residual_ci95": [
-          -396.80752402753427,
-          -27.732953206355887
+          -347.3435114422201,
+          14.415848554777636
         ],
         "neighbour_vs_const_median_spread_ci95": [
-          -295.0433685120543,
-          -4.55292444563174
+          -365.49351526583126,
+          10.24612007921443
         ]
       },
       "tail": {
-        "mean_predicted": 0.22312,
+        "mean_predicted": 0.20535999999999993,
         "observed": 0.25,
         "wide_spread": {
           "n": 50,
-          "predicted": 0.03688,
+          "predicted": 0.00184,
           "observed": 0.0
         },
         "narrow_spread": {
           "n": 50,
-          "predicted": 0.40935999999999995,
+          "predicted": 0.4088800000000001,
           "observed": 0.5
         },
         "units_over_30_cycles": {
           "n": 75,
-          "mean_predicted": 0.042159999999999996
+          "mean_predicted": 0.01848
         }
       },
       "rs_diff": {
-        "diff": -0.003888388838883816,
+        "diff": 0.0634670038252188,
         "ci95": [
-          -0.11704630983867548,
-          0.10188453375777655
+          -0.1657027845782162,
+          0.293000336284439
         ]
       },
       "baselines": {
@@ -1370,46 +1370,46 @@
         },
         "atlas": {
           "actions": [
-            65,
+            76,
             10,
-            14,
-            11
+            12,
+            2
           ],
           "failures": 3,
-          "discarded": 1416.0,
-          "cost": 5015.0,
-          "cost_with_life": 5581.399999999998
+          "discarded": 301.0,
+          "cost": 4360.0,
+          "cost_with_life": 4480.4
         },
         "atlas_floor": {
           "actions": [
-            65,
+            76,
             10,
-            14,
-            11
+            12,
+            2
           ],
           "failures": 3,
-          "discarded": 1416.0,
-          "cost": 5015.0,
-          "cost_with_life": 5581.399999999998
+          "discarded": 301.0,
+          "cost": 4360.0,
+          "cost_with_life": 4480.4
         }
       }
     },
     "seed45": {
       "sigma": {
         "sigma_residual": 13.194854736328125,
-        "sigma_median_spread": 20.42235565185547,
+        "sigma_median_spread": 9.808429718017578,
         "policies": {
           "neighbour": {
             "actions": [
-              63,
+              72,
               16,
-              10,
-              11
+              9,
+              3
             ],
             "failures": 1,
-            "discarded": 1297.0,
-            "cost": 3060.0,
-            "cost_with_life": 3578.7999999999984
+            "discarded": 382.0,
+            "cost": 2522.5,
+            "cost_with_life": 2675.2999999999993
           },
           "neighbour_life_aware": {
             "actions": [
@@ -1425,15 +1425,15 @@
           },
           "neighbour_min_residual": {
             "actions": [
-              60,
+              69,
               1,
-              6,
-              33
+              5,
+              25
             ],
             "failures": 0,
-            "discarded": 1604.0,
-            "cost": 2380.0,
-            "cost_with_life": 3021.5999999999995
+            "discarded": 689.0,
+            "cost": 1842.5,
+            "cost_with_life": 2118.1000000000004
           },
           "neighbour_min_residual_life_aware": {
             "actions": [
@@ -1473,27 +1473,27 @@
           },
           "const_median_spread": {
             "actions": [
-              65,
-              0,
-              5,
-              30
+              71,
+              3,
+              8,
+              18
             ],
             "failures": 0,
-            "discarded": 940.0,
-            "cost": 2087.5,
-            "cost_with_life": 2463.4999999999995
+            "discarded": 563.0,
+            "cost": 1705.0,
+            "cost_with_life": 1930.2
           },
           "const_median_spread_life_aware": {
             "actions": [
-              66,
-              0,
-              4,
-              30
+              71,
+              5,
+              7,
+              17
             ],
             "failures": 0,
-            "discarded": 874.0,
-            "cost": 2030.0,
-            "cost_with_life": 2379.6
+            "discarded": 546.0,
+            "cost": 1697.5,
+            "cost_with_life": 1915.9
           }
         },
         "grid": {
@@ -1583,37 +1583,37 @@
           }
         },
         "neighbour_vs_const_residual_ci95": [
-          -186.99509197197045,
-          1.918767178910528
+          -156.29898513261747,
+          22.95845228311488
         ],
         "neighbour_vs_const_median_spread_ci95": [
-          -152.2904362529265,
-          15.41896490055625
+          -168.28247186018956,
+          12.420211873788146
         ]
       },
       "tail": {
-        "mean_predicted": 0.21269,
+        "mean_predicted": 0.19393999999999997,
         "observed": 0.25,
         "wide_spread": {
           "n": 50,
-          "predicted": 0.03786,
+          "predicted": 0.00058,
           "observed": 0.0
         },
         "narrow_spread": {
           "n": 50,
-          "predicted": 0.38752,
+          "predicted": 0.3873,
           "observed": 0.5
         },
         "units_over_30_cycles": {
           "n": 75,
-          "mean_predicted": 0.041146666666666665
+          "mean_predicted": 0.016146666666666667
         }
       },
       "rs_diff": {
-        "diff": -0.06924692469246924,
+        "diff": 0.027895737921894592,
         "ci95": [
-          -0.18806180170661577,
-          0.03805978406930185
+          -0.17747983406536277,
+          0.2310701146327486
         ]
       },
       "baselines": {
@@ -1655,46 +1655,46 @@
         },
         "atlas": {
           "actions": [
-            63,
+            72,
             16,
-            10,
-            11
+            9,
+            3
           ],
           "failures": 1,
-          "discarded": 1297.0,
-          "cost": 3060.0,
-          "cost_with_life": 3578.7999999999984
+          "discarded": 382.0,
+          "cost": 2522.5,
+          "cost_with_life": 2675.2999999999993
         },
         "atlas_floor": {
           "actions": [
-            63,
+            72,
             16,
-            10,
-            11
+            9,
+            3
           ],
           "failures": 1,
-          "discarded": 1297.0,
-          "cost": 3060.0,
-          "cost_with_life": 3578.7999999999984
+          "discarded": 382.0,
+          "cost": 2522.5,
+          "cost_with_life": 2675.2999999999993
         }
       }
     },
     "seed46": {
       "sigma": {
         "sigma_residual": 13.374360084533691,
-        "sigma_median_spread": 20.609638214111328,
+        "sigma_median_spread": 10.257923126220703,
         "policies": {
           "neighbour": {
             "actions": [
-              68,
+              71,
               14,
               13,
-              5
+              2
             ],
             "failures": 0,
-            "discarded": 718.0,
-            "cost": 1817.5,
-            "cost_with_life": 2104.7
+            "discarded": 437.0,
+            "cost": 1637.5,
+            "cost_with_life": 1812.3
           },
           "neighbour_life_aware": {
             "actions": [
@@ -1710,15 +1710,15 @@
           },
           "neighbour_min_residual": {
             "actions": [
-              63,
+              66,
               2,
               5,
-              30
+              27
             ],
             "failures": 0,
-            "discarded": 1151.0,
-            "cost": 2197.5,
-            "cost_with_life": 2657.899999999999
+            "discarded": 870.0,
+            "cost": 2017.5,
+            "cost_with_life": 2365.5
           },
           "neighbour_min_residual_life_aware": {
             "actions": [
@@ -1758,27 +1758,27 @@
           },
           "const_median_spread": {
             "actions": [
-              65,
-              0,
-              4,
-              31
+              70,
+              1,
+              6,
+              23
             ],
             "failures": 0,
-            "discarded": 943.0,
-            "cost": 2090.0,
-            "cost_with_life": 2467.1999999999994
+            "discarded": 636.0,
+            "cost": 1780.0,
+            "cost_with_life": 2034.4000000000005
           },
           "const_median_spread_life_aware": {
             "actions": [
-              65,
-              1,
+              70,
+              4,
               3,
-              31
+              23
             ],
             "failures": 0,
-            "discarded": 936.0,
-            "cost": 2087.5,
-            "cost_with_life": 2461.8999999999996
+            "discarded": 615.0,
+            "cost": 1772.5,
+            "cost_with_life": 2018.5000000000002
           }
         },
         "grid": {
@@ -1868,37 +1868,37 @@
           }
         },
         "neighbour_vs_const_residual_ci95": [
-          -6.6619198439754035,
-          24.64842181854676
+          8.586527171926878,
+          30.177241754767994
         ],
         "neighbour_vs_const_median_spread_ci95": [
-          -3.2531492897346554,
-          27.755771468413677
+          4.38436257554683,
+          14.781999309987922
         ]
       },
       "tail": {
-        "mean_predicted": 0.24622,
+        "mean_predicted": 0.23552999999999996,
         "observed": 0.25,
         "wide_spread": {
           "n": 50,
-          "predicted": 0.02226,
+          "predicted": 0.002,
           "observed": 0.0
         },
         "narrow_spread": {
           "n": 50,
-          "predicted": 0.47018,
+          "predicted": 0.46906,
           "observed": 0.5
         },
         "units_over_30_cycles": {
           "n": 75,
-          "mean_predicted": 0.036039999999999996
+          "mean_predicted": 0.02178666666666667
         }
       },
       "rs_diff": {
-        "diff": -0.05940594059405935,
+        "diff": 0.02351035103510357,
         "ci95": [
-          -0.17042098439985587,
-          0.03934212666490391
+          -0.14065480247977388,
+          0.19255214240737656
         ]
       },
       "baselines": {
@@ -1940,27 +1940,27 @@
         },
         "atlas": {
           "actions": [
-            68,
+            71,
             14,
             13,
-            5
+            2
           ],
           "failures": 0,
-          "discarded": 718.0,
-          "cost": 1817.5,
-          "cost_with_life": 2104.7
+          "discarded": 437.0,
+          "cost": 1637.5,
+          "cost_with_life": 1812.3
         },
         "atlas_floor": {
           "actions": [
-            68,
+            71,
             14,
             13,
-            5
+            2
           ],
           "failures": 0,
-          "discarded": 718.0,
-          "cost": 1817.5,
-          "cost_with_life": 2104.7
+          "discarded": 437.0,
+          "cost": 1637.5,
+          "cost_with_life": 1812.3
         }
       }
     }
@@ -1980,19 +1980,19 @@
     }
   },
   "worked_example": {
-    "unit_index": 32,
-    "n_sent_to_maintenance": 32,
-    "predicted_rul": 29.04704475402832,
-    "true_rul": 21.0,
-    "sigma": 4.220189571380615,
-    "confidence": 0.053163105848751384,
-    "confidence_rank_from_top": 17,
+    "unit_index": 93,
+    "n_sent_to_maintenance": 29,
+    "predicted_rul": 23.662227630615234,
+    "true_rul": 20.0,
+    "sigma": 3.58329439163208,
+    "confidence": 0.07225429136521014,
+    "confidence_rank_from_top": 20,
     "n_units": 100,
     "recommendation": "SCHEDULE_MAINTENANCE_SOON",
     "actions": {
       "CONTINUE_OPERATION": {
-        "expected_cost": 615.0,
-        "p_fail": 0.615
+        "expected_cost": 950.0,
+        "p_fail": 0.95
       },
       "SCHEDULE_MAINTENANCE_SOON": {
         "expected_cost": 55.0,
@@ -2009,87 +2009,87 @@
     },
     "neighbours": [
       {
-        "engine": "unit_90",
-        "cycle": 133,
-        "rul": 21.0,
-        "distance": 7.682441145462349e-07
+        "engine": "unit_91",
+        "cycle": 115,
+        "rul": 20.0,
+        "distance": 2.762480811879797e-07
       },
       {
-        "engine": "unit_57",
-        "cycle": 108,
-        "rul": 29.0,
-        "distance": 1.5689316887890215e-06
-      },
-      {
-        "engine": "unit_43",
-        "cycle": 172,
-        "rul": 35.0,
-        "distance": 1.7899746385108273e-06
-      },
-      {
-        "engine": "unit_31",
-        "cycle": 202,
-        "rul": 32.0,
-        "distance": 1.8537535698692764e-06
-      },
-      {
-        "engine": "unit_93",
-        "cycle": 133,
+        "engine": "unit_49",
+        "cycle": 193,
         "rul": 22.0,
-        "distance": 1.954054067221378e-06
+        "distance": 2.961990501759715e-07
       },
       {
-        "engine": "unit_93",
-        "cycle": 132,
-        "rul": 23.0,
-        "distance": 2.0153703846892412e-06
+        "engine": "unit_62",
+        "cycle": 161,
+        "rul": 19.0,
+        "distance": 4.922269395413181e-07
       },
       {
-        "engine": "unit_33",
-        "cycle": 171,
-        "rul": 29.0,
-        "distance": 2.1939491168243563e-06
+        "engine": "unit_76",
+        "cycle": 185,
+        "rul": 25.0,
+        "distance": 5.551090104249923e-07
       },
       {
-        "engine": "unit_61",
-        "cycle": 158,
+        "engine": "unit_20",
+        "cycle": 207,
         "rul": 27.0,
-        "distance": 2.2610291026126106e-06
+        "distance": 5.810730757671578e-07
       },
       {
-        "engine": "unit_58",
-        "cycle": 121,
+        "engine": "unit_87",
+        "cycle": 158,
+        "rul": 20.0,
+        "distance": 7.327943033486051e-07
+      },
+      {
+        "engine": "unit_6",
+        "cycle": 160,
+        "rul": 28.0,
+        "distance": 7.445992039611937e-07
+      },
+      {
+        "engine": "unit_75",
+        "cycle": 201,
+        "rul": 28.0,
+        "distance": 9.149831904364802e-07
+      },
+      {
+        "engine": "unit_36",
+        "cycle": 139,
+        "rul": 19.0,
+        "distance": 1.0207035631148997e-06
+      },
+      {
+        "engine": "unit_81",
+        "cycle": 214,
         "rul": 26.0,
-        "distance": 2.2725325996564294e-06
-      },
-      {
-        "engine": "unit_70",
-        "cycle": 108,
-        "rul": 29.0,
-        "distance": 2.3819647616551975e-06
+        "distance": 1.0399429222207601e-06
       }
     ],
     "attribution": [
       {
-        "sensor_index": 0,
-        "sensor_name": "s2 (T24 (Total temperature at LPC outlet))",
-        "magnitude": 29.167116165161133,
-        "signed_delta": 29.167116165161133
-      },
-      {
         "sensor_index": 6,
         "sensor_name": "s11 (Ps30 (Static pressure at HPC outlet))",
-        "magnitude": 25.729413986206055,
-        "signed_delta": 25.729413986206055
+        "magnitude": 38.70071029663086,
+        "signed_delta": 38.70071029663086
       },
       {
-        "sensor_index": 5,
-        "sensor_name": "s9 (Nc (Physical core speed))",
-        "magnitude": 24.952733993530273,
-        "signed_delta": 24.952733993530273
+        "sensor_index": 0,
+        "sensor_name": "s2 (T24 (Total temperature at LPC outlet))",
+        "magnitude": 35.59422302246094,
+        "signed_delta": 35.59422302246094
+      },
+      {
+        "sensor_index": 10,
+        "sensor_name": "s15 (BPR (Bypass Ratio))",
+        "magnitude": 23.565486907958984,
+        "signed_delta": 23.565486907958984
       }
     ],
-    "justification": "Prediction is grounded in 10 historically similar engine trajectories with an average true RUL of 27.3 cycles. The matching units exhibited a variance of 17.8 cycles. s2 (T24 (Total temperature at LPC outlet)) readings are actively driving this prediction toward a shorter RUL estimate."
+    "justification": "Prediction is grounded in 10 historically similar engine trajectories with an average true RUL of 23.4 cycles. The matching units exhibited a variance of 12.8 cycles. s11 (Ps30 (Static pressure at HPC outlet)) readings are actively driving this prediction toward a shorter RUL estimate."
   },
   "independent_deletion": {
     "cmapss": {

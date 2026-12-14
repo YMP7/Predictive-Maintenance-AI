@@ -1,0 +1,133 @@
+{
+  "seed42": {
+    "tuned_cost": 1580.0,
+    "nearest_windows": {
+      "cost": 1610.0,
+      "cost_over_tuned_pct": 1.8987341772151898,
+      "saving_vs_tuned_ci95_pct": [
+        -2.9275808936825887,
+        -0.8561277953401243
+      ],
+      "lead_time_failures": 0,
+      "engines_on_failed_units": [],
+      "median_engines_per_query": 7.0
+    },
+    "one_per_engine": {
+      "cost": 1612.5,
+      "cost_over_tuned_pct": 2.0569620253164556,
+      "saving_vs_tuned_ci95_pct": [
+        -3.1680936956677064,
+        -0.9431213440647418
+      ],
+      "lead_time_failures": 0,
+      "engines_on_failed_units": [],
+      "median_engines_per_query": 10.0
+    }
+  },
+  "seed43": {
+    "tuned_cost": 1580.0,
+    "nearest_windows": {
+      "cost": 1522.5,
+      "cost_over_tuned_pct": -3.6392405063291138,
+      "saving_vs_tuned_ci95_pct": [
+        -0.3430826958901521,
+        11.839032756120975
+      ],
+      "lead_time_failures": 0,
+      "engines_on_failed_units": [],
+      "median_engines_per_query": 7.0
+    },
+    "one_per_engine": {
+      "cost": 1522.5,
+      "cost_over_tuned_pct": -3.6392405063291138,
+      "saving_vs_tuned_ci95_pct": [
+        -0.3448275862068966,
+        11.852389328642623
+      ],
+      "lead_time_failures": 0,
+      "engines_on_failed_units": [],
+      "median_engines_per_query": 10.0
+    }
+  },
+  "seed44": {
+    "tuned_cost": 1585.0,
+    "nearest_windows": {
+      "cost": 4360.0,
+      "cost_over_tuned_pct": 175.0788643533123,
+      "saving_vs_tuned_ci95_pct": [
+        -398.53682431863,
+        3.8227106581782087
+      ],
+      "lead_time_failures": 3,
+      "engines_on_failed_units": [
+        4,
+        3,
+        5
+      ],
+      "median_engines_per_query": 7.0
+    },
+    "one_per_engine": {
+      "cost": 1532.5,
+      "cost_over_tuned_pct": -3.312302839116719,
+      "saving_vs_tuned_ci95_pct": [
+        -0.9436966710731883,
+        11.670383904616031
+      ],
+      "lead_time_failures": 0,
+      "engines_on_failed_units": [],
+      "median_engines_per_query": 10.0
+    }
+  },
+  "seed45": {
+    "tuned_cost": 1635.0,
+    "nearest_windows": {
+      "cost": 2522.5,
+      "cost_over_tuned_pct": 54.281345565749234,
+      "saving_vs_tuned_ci95_pct": [
+        -180.16340671523596,
+        8.955573537932823
+      ],
+      "lead_time_failures": 1,
+      "engines_on_failed_units": [
+        5
+      ],
+      "median_engines_per_query": 7.0
+    },
+    "one_per_engine": {
+      "cost": 1522.5,
+      "cost_over_tuned_pct": -6.8807339449541285,
+      "saving_vs_tuned_ci95_pct": [
+        -0.15442492809766975,
+        16.836336103129607
+      ],
+      "lead_time_failures": 0,
+      "engines_on_failed_units": [],
+      "median_engines_per_query": 10.0
+    }
+  },
+  "seed46": {
+    "tuned_cost": 1695.0,
+    "nearest_windows": {
+      "cost": 1637.5,
+      "cost_over_tuned_pct": -3.392330383480826,
+      "saving_vs_tuned_ci95_pct": [
+        -0.40323937394173576,
+        10.900956632365341
+      ],
+      "lead_time_failures": 0,
+      "engines_on_failed_units": [],
+      "median_engines_per_query": 8.0
+    },
+    "one_per_engine": {
+      "cost": 1640.0,
+      "cost_over_tuned_pct": -3.2448377581120944,
+      "saving_vs_tuned_ci95_pct": [
+        -0.5263435487452809,
+        10.684883402179766
+      ],
+      "lead_time_failures": 0,
+      "engines_on_failed_units": [],
+      "median_engines_per_query": 10.0
+    }
+  }
+}
