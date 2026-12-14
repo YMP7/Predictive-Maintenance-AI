@@ -1,6 +1,7 @@
 """Build the two-column IEEE-style .docx from paper.md (pandoc) and fix up layout."""
 import copy
 import subprocess
+import sys
 from pathlib import Path
 
 from docx import Document
@@ -10,8 +11,10 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 here = Path(__file__).parent
-raw, out = here / "raw.docx", here / "ATLAS_IEEE_Conference_Paper.docx"
-subprocess.run(["pandoc", "paper.md", "-o", str(raw), "--from", "markdown+tex_math_dollars"],
+src = sys.argv[1] if len(sys.argv) > 1 else "paper.md"
+name = sys.argv[2] if len(sys.argv) > 2 else "ATLAS_IEEE_Conference_Paper.docx"
+raw, out = here / "raw.docx", here / name
+subprocess.run(["pandoc", src, "-o", str(raw), "--from", "markdown+tex_math_dollars"],
                cwd=here, check=True)
 
 doc = Document(raw)
@@ -64,7 +67,9 @@ h1 = h2 = 0
 for p in doc.paragraphs:
     if p.style.name == "Heading 1":
         t = p.text.strip()
-        if t.lower() in ("references", "code and data availability", "acknowledgment"):  # unnumbered back matter
+        # paper.md leaves its back matter unnumbered; other sources number the Acknowledgment
+        unnumbered = ["references", "code and data availability"] + (["acknowledgment"] if src == "paper.md" else [])
+        if t.lower() in unnumbered:
             label = t.upper()
         else:
             h1 += 1
@@ -132,7 +137,7 @@ for t in doc.tables:
     longest = []
     for col in range(len(rows[0])):
         texts = [r[col].xpath("string(.)") for r in rows if sum(bool(c.xpath("string(.)")) for c in r) > 1]
-        longest.append(min(max(map(len, texts)), 48) + 2)
+        longest.append(min(max(map(len, texts)), 48) + 3)
     widths = [Inches(3.45 * n / sum(longest)) for n in longest]
     t.autofit = False
     tbl_w = t._tbl.tblPr.find(qn("w:tblW"))
@@ -205,6 +210,73 @@ if front_src.exists():
             if h.get(rid):
                 h.set(rid, doc.part.relate_to(fdoc.part.rels[h.get(rid)].target_ref, RT.HYPERLINK, is_external=True))
         first_abs.addprevious(el)
+
+if src != "paper.md":
+    # affiliation line written as in the reference paper
+    for t in list(doc.element.body.iter(qn("w:t"))):
+        if t.text and "Department of CSE-AIML" in t.text and len(t.text) < 30:
+            t.text = t.text.replace("Department of", "Dept. of")
+            t.getparent().get_or_add_rPr().get_or_add_i().val = True
+
+    # pseudocode block: ruled, 8 pt, flush left
+    for p in doc.paragraphs:
+        if p.style.name == "Algorithm":
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            p.paragraph_format.space_before = p.paragraph_format.space_after = Pt(4)
+            for r in p.runs:
+                r.font.size = Pt(8)
+            bdr = OxmlElement("w:pBdr")
+            for edge in ("top", "bottom"):
+                e = OxmlElement(f"w:{edge}")
+                e.set(qn("w:val"), "single")
+                e.set(qn("w:sz"), "6")
+                e.set(qn("w:space"), "2")
+                bdr.append(e)
+            p._p.get_or_add_pPr().insert_element_before(
+                bdr, "w:shd", "w:tabs", "w:spacing", "w:ind", "w:jc", "w:rPr", "w:sectPr", "w:pPrChange")
+
+    # figures too wide for a column get their own one-column section (pandoc clamps them to 5.83 in)
+    def section(ncols):
+        s = copy.deepcopy(sectPr)
+        s.find(qn("w:cols")).set(qn("w:num"), str(ncols))
+        return s
+
+    def break_after(el, sect):
+        """Hold a section break in its own near-zero-height paragraph; on a text paragraph Word stretches the last line."""
+        p = OxmlElement("w:p")
+        el.addnext(p)
+        pPr = p.get_or_add_pPr()
+        sp = OxmlElement("w:spacing")
+        for k, v in (("w:before", "0"), ("w:after", "0"), ("w:line", "20"), ("w:lineRule", "exact")):
+            sp.set(qn(k), v)
+        pPr.append(sp)
+        pPr.append(sect)
+
+    # same for the break which closes the one-column abstract
+    front_sect = last_abs._p.pPr.find(qn("w:sectPr"))
+    break_after(last_abs._p, front_sect)
+
+    # a table stays in one column
+    for t in doc.tables:
+        for row in t.rows[:-1]:
+            for c in row.cells:
+                for p in c.paragraphs:
+                    p.paragraph_format.keep_with_next = True
+
+    wide = []
+    for p in doc.paragraphs:
+        ext = p._p.xpath(".//wp:extent")
+        if ext and int(ext[0].get("cx")) > Inches(4):
+            cx, cy = int(ext[0].get("cx")), int(ext[0].get("cy"))
+            new_cx = Inches(5.6 if cy / cx > 0.6 else 7.0)
+            for e in [ext[0], *p._p.xpath(".//a:xfrm/a:ext")]:
+                e.set("cx", str(new_cx))
+                e.set("cy", str(cy * new_cx // cx))
+            wide.append(p)
+    for p in wide:
+        caption = p._p.getnext()
+        break_after(p._p.getprevious(), section(2))
+        break_after(caption, section(1))
 
 doc.save(out)
 print("wrote", out)

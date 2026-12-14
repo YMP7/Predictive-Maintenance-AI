@@ -1,0 +1,1757 @@
+{
+  "protocol": "scripts/revision/engine_cap_protocol.md",
+  "k": 10,
+  "FD002": {
+    "n_test_units": 259,
+    "n_memory_windows": 53759,
+    "seeds": {
+      "seed42": {
+        "rmse_last_window": 26.487934112548828,
+        "queries_with_changed_neighbors": 182,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            20,
+            45
+          ],
+          "tuned": {
+            "cost": 4745.0,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 5720.0,
+            "lead_time_failures": 2
+          },
+          "cascade": {
+            "cost": 5700.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 6235.0,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_111"
+            ],
+            "engines_on_failed_units": [
+              6
+            ],
+            "median_engines_per_query": 9.0,
+            "saving_vs_tuned_ci95_pct": [
+              -81.88201030704603,
+              -5.509471227219683
+            ]
+          },
+          "capped": {
+            "cost": 6305.0,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_111"
+            ],
+            "engines_on_failed_units": [
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -83.56324302789699,
+              -7.280317062195033
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -5.78199895373169,
+            2.997098995072647
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            15,
+            40
+          ],
+          "tuned": {
+            "cost": 6690.899999999999,
+            "lead_time_failures": 2
+          },
+          "fixed_rule": {
+            "cost": 6062.799999999998,
+            "lead_time_failures": 2
+          },
+          "cascade": {
+            "cost": 6582.799999999997,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 6457.999999999999,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_111"
+            ],
+            "engines_on_failed_units": [
+              6
+            ],
+            "median_engines_per_query": 9.0,
+            "saving_vs_tuned_ci95_pct": [
+              -20.576947549607773,
+              28.567946823275765
+            ]
+          },
+          "capped": {
+            "cost": 6454.999999999999,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_111"
+            ],
+            "engines_on_failed_units": [
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -20.234571512983898,
+              28.34697331511148
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -3.4392939558795343,
+            3.6280581901361852
+          ]
+        }
+      },
+      "seed43": {
+        "rmse_last_window": 26.790325164794922,
+        "queries_with_changed_neighbors": 216,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            20,
+            45
+          ],
+          "tuned": {
+            "cost": 4625.0,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 5720.0,
+            "lead_time_failures": 2
+          },
+          "cascade": {
+            "cost": 5810.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 5272.5,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -25.615809446806292,
+              -4.4723799070057915
+            ]
+          },
+          "capped": {
+            "cost": 5387.5,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -28.53871296116859,
+              -6.675341853913296
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -9.890653605881852,
+            4.469077503054614
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            20,
+            40
+          ],
+          "tuned": {
+            "cost": 4649.200000000001,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 6065.199999999999,
+            "lead_time_failures": 2
+          },
+          "cascade": {
+            "cost": 6732.799999999997,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 5239.099999999999,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -23.801930001578945,
+              -3.9326584045755215
+            ]
+          },
+          "capped": {
+            "cost": 5360.4,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -27.643641419699872,
+              -6.185264889437827
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -10.935259982154532,
+            5.1698085830536975
+          ]
+        }
+      },
+      "seed44": {
+        "rmse_last_window": 26.003129959106445,
+        "queries_with_changed_neighbors": 198,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            20,
+            45
+          ],
+          "tuned": {
+            "cost": 4280.0,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 5660.0,
+            "lead_time_failures": 2
+          },
+          "cascade": {
+            "cost": 5365.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 6215.0,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_111"
+            ],
+            "engines_on_failed_units": [
+              5
+            ],
+            "median_engines_per_query": 9.0,
+            "saving_vs_tuned_ci95_pct": [
+              -100.67786980991823,
+              -14.758993812222826
+            ]
+          },
+          "capped": {
+            "cost": 5917.5,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_111"
+            ],
+            "engines_on_failed_units": [
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -93.92776741618079,
+              -8.88252290345314
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -1.1878716295772989,
+            11.895536681820463
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            20,
+            45
+          ],
+          "tuned": {
+            "cost": 4671.599999999999,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 5987.999999999998,
+            "lead_time_failures": 2
+          },
+          "cascade": {
+            "cost": 6111.799999999998,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 5998.699999999999,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_111"
+            ],
+            "engines_on_failed_units": [
+              5
+            ],
+            "median_engines_per_query": 9.0,
+            "saving_vs_tuned_ci95_pct": [
+              -80.7135367487809,
+              -1.992895468856512
+            ]
+          },
+          "capped": {
+            "cost": 6050.5,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_111"
+            ],
+            "engines_on_failed_units": [
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -81.60048543830004,
+              -2.652052033716677
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -3.69444498960187,
+            0.7028618611218626
+          ]
+        }
+      },
+      "seed45": {
+        "rmse_last_window": 26.61980628967285,
+        "queries_with_changed_neighbors": 211,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 4450.0,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 5660.0,
+            "lead_time_failures": 2
+          },
+          "cascade": {
+            "cost": 5420.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 6727.5,
+            "lead_time_failures": 2,
+            "failed_units": [
+              "unit_111",
+              "unit_134"
+            ],
+            "engines_on_failed_units": [
+              5,
+              6
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -122.63977097295063,
+              -5.836965672090421
+            ]
+          },
+          "capped": {
+            "cost": 5887.5,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_111"
+            ],
+            "engines_on_failed_units": [
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -85.3445824248744,
+              -4.955431587881811
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -5.095259654394377,
+            34.854613593776605
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 4906.800000000001,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 5987.999999999998,
+            "lead_time_failures": 2
+          },
+          "cascade": {
+            "cost": 6194.399999999998,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 6926.999999999999,
+            "lead_time_failures": 2,
+            "failed_units": [
+              "unit_111",
+              "unit_134"
+            ],
+            "engines_on_failed_units": [
+              5,
+              6
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -105.9288891079476,
+              0.2863982894263135
+            ]
+          },
+          "capped": {
+            "cost": 6031.799999999998,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_111"
+            ],
+            "engines_on_failed_units": [
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -70.292034071429,
+              1.138088736638741
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -4.133375913388197,
+            34.810786489857854
+          ]
+        }
+      },
+      "seed46": {
+        "rmse_last_window": 27.01776695251465,
+        "queries_with_changed_neighbors": 177,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            20,
+            40
+          ],
+          "tuned": {
+            "cost": 4580.0,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 5660.0,
+            "lead_time_failures": 2
+          },
+          "cascade": {
+            "cost": 6025.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 6130.0,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 9.0,
+            "saving_vs_tuned_ci95_pct": [
+              -50.612385603007226,
+              -20.766680568477113
+            ]
+          },
+          "capped": {
+            "cost": 6007.5,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -46.60941848502897,
+              -18.631213995622947
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -4.842591241734711,
+            8.410521501636131
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            15,
+            40
+          ],
+          "tuned": {
+            "cost": 6890.799999999998,
+            "lead_time_failures": 2
+          },
+          "fixed_rule": {
+            "cost": 5987.999999999998,
+            "lead_time_failures": 2
+          },
+          "cascade": {
+            "cost": 7063.399999999996,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 6142.099999999998,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 9.0,
+            "saving_vs_tuned_ci95_pct": [
+              -28.870141316570674,
+              38.36514090909389
+            ]
+          },
+          "capped": {
+            "cost": 6130.5999999999985,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -28.373920293706878,
+              38.51483765025465
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -4.59495700097723,
+            5.352335070189275
+          ]
+        }
+      }
+    },
+    "pooled": {
+      "paper_cost_model": {
+        "mean_cost_over_seeds": {
+          "unrestricted": 6116.0,
+          "capped": 5901.0,
+          "tuned": 4536.0
+        },
+        "lead_time_failures_all_seeds": {
+          "unrestricted": 4,
+          "capped": 3,
+          "tuned": 0
+        },
+        "capped_saving_vs_unrestricted_pct": 3.515369522563767,
+        "ci95_pct": [
+          -1.5585473303089643,
+          10.206691981898926
+        ],
+        "cost": "no clear difference",
+        "failures": "better",
+        "verdict": "helps"
+      },
+      "with_discarded_life": {
+        "mean_cost_over_seeds": {
+          "unrestricted": 6152.98,
+          "capped": 6005.66,
+          "tuned": 5561.86
+        },
+        "lead_time_failures_all_seeds": {
+          "unrestricted": 4,
+          "capped": 3,
+          "tuned": 4
+        },
+        "capped_saving_vs_unrestricted_pct": 2.3942869958946678,
+        "ci95_pct": [
+          -2.355297786986929,
+          9.148774670451996
+        ],
+        "cost": "no clear difference",
+        "failures": "better",
+        "verdict": "helps"
+      }
+    }
+  },
+  "FD003": {
+    "n_test_units": 100,
+    "n_memory_windows": 24720,
+    "seeds": {
+      "seed42": {
+        "rmse_last_window": 16.95203971862793,
+        "queries_with_changed_neighbors": 85,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            15,
+            40
+          ],
+          "tuned": {
+            "cost": 1352.5,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 5080.0,
+            "lead_time_failures": 4
+          },
+          "cascade": {
+            "cost": 1905.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 1887.5,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -78.53982531160281,
+              -14.443458594293674
+            ]
+          },
+          "capped": {
+            "cost": 2122.5,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -110.35647716682199,
+              -26.150612955722483
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -38.854429338123715,
+            6.363122874683633
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            15,
+            40
+          ],
+          "tuned": {
+            "cost": 1478.9,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 5196.400000000001,
+            "lead_time_failures": 4
+          },
+          "cascade": {
+            "cost": 2227.4000000000005,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 1709.4999999999998,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -37.75908092196286,
+              -1.512849776760646
+            ]
+          },
+          "capped": {
+            "cost": 1636.8,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -29.877340401496433,
+              -0.31829305892781307
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            0.0,
+            13.276649968766916
+          ]
+        }
+      },
+      "seed43": {
+        "rmse_last_window": 16.17097282409668,
+        "queries_with_changed_neighbors": 92,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            20,
+            45
+          ],
+          "tuned": {
+            "cost": 1470.0,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 6900.0,
+            "lead_time_failures": 6
+          },
+          "cascade": {
+            "cost": 1945.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 2020.0,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 7.0,
+            "saving_vs_tuned_ci95_pct": [
+              -77.44198416625433,
+              -10.035485416541913
+            ]
+          },
+          "capped": {
+            "cost": 1965.0,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -72.52226676155988,
+              -7.280176562216154
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -16.576137418755803,
+            19.206109536135404
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            20,
+            45
+          ],
+          "tuned": {
+            "cost": 1634.0000000000002,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 6983.2,
+            "lead_time_failures": 6
+          },
+          "cascade": {
+            "cost": 2269.4000000000005,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 1738.4,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 7.0,
+            "saving_vs_tuned_ci95_pct": [
+              -29.210256683378162,
+              11.427863385724987
+            ]
+          },
+          "capped": {
+            "cost": 1594.3,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -12.572006071959517,
+              16.98523351010732
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            0.0,
+            20.260373555474672
+          ]
+        }
+      },
+      "seed44": {
+        "rmse_last_window": 14.641490936279297,
+        "queries_with_changed_neighbors": 97,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            20,
+            40
+          ],
+          "tuned": {
+            "cost": 1367.5,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 1320.0,
+            "lead_time_failures": 0
+          },
+          "cascade": {
+            "cost": 2035.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 1525.0,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 6.0,
+            "saving_vs_tuned_ci95_pct": [
+              -35.246189232388595,
+              4.723886888103864
+            ]
+          },
+          "capped": {
+            "cost": 1707.5,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -55.701108611546445,
+              -6.65503771269119
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -33.33628318584071,
+            2.9824686004784686
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            20,
+            40
+          ],
+          "tuned": {
+            "cost": 1510.7,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 1478.0,
+            "lead_time_failures": 0
+          },
+          "cascade": {
+            "cost": 2401.0000000000005,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 1477.1000000000001,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 6.0,
+            "saving_vs_tuned_ci95_pct": [
+              -12.346109416146103,
+              14.549207081301235
+            ]
+          },
+          "capped": {
+            "cost": 1576.1,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -24.1773435414339,
+              9.68080538619182
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -28.212919779263604,
+            9.392328207020041
+          ]
+        }
+      },
+      "seed45": {
+        "rmse_last_window": 16.889511108398438,
+        "queries_with_changed_neighbors": 95,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            15,
+            35
+          ],
+          "tuned": {
+            "cost": 1302.5,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 2260.0,
+            "lead_time_failures": 1
+          },
+          "cascade": {
+            "cost": 2195.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 1645.0,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 7.0,
+            "saving_vs_tuned_ci95_pct": [
+              -57.357632728265315,
+              -7.7639523587261
+            ]
+          },
+          "capped": {
+            "cost": 1895.0,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -89.78602681944093,
+              -18.850440594959437
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -38.37342061893426,
+            -0.39607107853581747
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            15,
+            35
+          ],
+          "tuned": {
+            "cost": 1417.3000000000002,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 2409.2000000000003,
+            "lead_time_failures": 1
+          },
+          "cascade": {
+            "cost": 2629.8,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 1774.4000000000003,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 7.0,
+            "saving_vs_tuned_ci95_pct": [
+              -58.75830231901485,
+              -5.498550529239352
+            ]
+          },
+          "capped": {
+            "cost": 1861.4,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -66.08710945101492,
+              -9.88942954870991
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -16.13001797709984,
+            -0.20440257491341954
+          ]
+        }
+      },
+      "seed46": {
+        "rmse_last_window": 16.63900375366211,
+        "queries_with_changed_neighbors": 89,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            20,
+            40
+          ],
+          "tuned": {
+            "cost": 1367.5,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 4140.0,
+            "lead_time_failures": 3
+          },
+          "cascade": {
+            "cost": 2020.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 1787.5,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 7.0,
+            "saving_vs_tuned_ci95_pct": [
+              -64.44734432234432,
+              -10.602738500089494
+            ]
+          },
+          "capped": {
+            "cost": 1835.0,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -70.13786374708609,
+              -11.992530550071487
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -17.949324324324323,
+            10.947184094786564
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            10,
+            20,
+            40
+          ],
+          "tuned": {
+            "cost": 1509.1000000000001,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 4267.6,
+            "lead_time_failures": 3
+          },
+          "cascade": {
+            "cost": 2374.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 1648.7,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 7.0,
+            "saving_vs_tuned_ci95_pct": [
+              -26.965489175420988,
+              0.7392632192431828
+            ]
+          },
+          "capped": {
+            "cost": 1707.1000000000001,
+            "lead_time_failures": 0,
+            "failed_units": [],
+            "engines_on_failed_units": [],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -34.008606457095674,
+              0.5396254527975534
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -14.740505267755179,
+            1.3043483754902998
+          ]
+        }
+      }
+    },
+    "pooled": {
+      "paper_cost_model": {
+        "mean_cost_over_seeds": {
+          "unrestricted": 1773.0,
+          "capped": 1905.0,
+          "tuned": 1372.0
+        },
+        "lead_time_failures_all_seeds": {
+          "unrestricted": 0,
+          "capped": 0,
+          "tuned": 0
+        },
+        "capped_saving_vs_unrestricted_pct": -7.4450084602368864,
+        "ci95_pct": [
+          -19.194962045516984,
+          1.3856470701988846
+        ],
+        "cost": "no clear difference",
+        "failures": "same",
+        "verdict": "no effect"
+      },
+      "with_discarded_life": {
+        "mean_cost_over_seeds": {
+          "unrestricted": 1669.6200000000001,
+          "capped": 1675.14,
+          "tuned": 1510.0
+        },
+        "lead_time_failures_all_seeds": {
+          "unrestricted": 0,
+          "capped": 0,
+          "tuned": 0
+        },
+        "capped_saving_vs_unrestricted_pct": -0.33061415172314546,
+        "ci95_pct": [
+          -5.202396298543146,
+          4.711733694208098
+        ],
+        "cost": "no clear difference",
+        "failures": "same",
+        "verdict": "no effect"
+      }
+    }
+  },
+  "FD004": {
+    "n_test_units": 248,
+    "n_memory_windows": 61249,
+    "seeds": {
+      "seed42": {
+        "rmse_last_window": 28.72340965270996,
+        "queries_with_changed_neighbors": 209,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 4352.5,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 9120.0,
+            "lead_time_failures": 6
+          },
+          "cascade": {
+            "cost": 4935.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 7160.0,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_118"
+            ],
+            "engines_on_failed_units": [
+              9
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -118.31785039443675,
+              -29.034338512903645
+            ]
+          },
+          "capped": {
+            "cost": 7865.0,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_118"
+            ],
+            "engines_on_failed_units": [
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -137.8829512914521,
+              -43.696883426763705
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -19.34733362185494,
+            -3.2194079338646375
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 4904.5,
+            "lead_time_failures": 0
+          },
+          "fixed_rule": {
+            "cost": 9448.4,
+            "lead_time_failures": 6
+          },
+          "cascade": {
+            "cost": 5686.999999999999,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 6453.200000000001,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_118"
+            ],
+            "engines_on_failed_units": [
+              9
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -76.10119033035586,
+              -2.20857507096012
+            ]
+          },
+          "capped": {
+            "cost": 6781.499999999999,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_118"
+            ],
+            "engines_on_failed_units": [
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -83.53101324088547,
+              -9.214246541807292
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -13.349848698944061,
+            1.633526834074065
+          ]
+        }
+      },
+      "seed43": {
+        "rmse_last_window": 27.654523849487305,
+        "queries_with_changed_neighbors": 212,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 5995.0,
+            "lead_time_failures": 2
+          },
+          "fixed_rule": {
+            "cost": 12760.0,
+            "lead_time_failures": 10
+          },
+          "cascade": {
+            "cost": 4850.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 8762.5,
+            "lead_time_failures": 3,
+            "failed_units": [
+              "unit_248",
+              "unit_73",
+              "unit_77"
+            ],
+            "engines_on_failed_units": [
+              8,
+              10,
+              9
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -101.99990532594362,
+              -19.30472884431515
+            ]
+          },
+          "capped": {
+            "cost": 7927.5,
+            "lead_time_failures": 2,
+            "failed_units": [
+              "unit_73",
+              "unit_77"
+            ],
+            "engines_on_failed_units": [
+              10,
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -102.11956835234659,
+              10.286566845621403
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -5.613816795609932,
+            29.07759549316542
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            20,
+            45
+          ],
+          "tuned": {
+            "cost": 7344.099999999998,
+            "lead_time_failures": 3
+          },
+          "fixed_rule": {
+            "cost": 13016.799999999997,
+            "lead_time_failures": 10
+          },
+          "cascade": {
+            "cost": 5553.999999999999,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 8231.7,
+            "lead_time_failures": 3,
+            "failed_units": [
+              "unit_248",
+              "unit_73",
+              "unit_77"
+            ],
+            "engines_on_failed_units": [
+              8,
+              10,
+              9
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -59.61512709165542,
+              21.191688201264633
+            ]
+          },
+          "capped": {
+            "cost": 7759.799999999999,
+            "lead_time_failures": 2,
+            "failed_units": [
+              "unit_73",
+              "unit_77"
+            ],
+            "engines_on_failed_units": [
+              10,
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -64.84493042912727,
+              30.838434293158272
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -12.180890727940216,
+            27.045421755992123
+          ]
+        }
+      },
+      "seed44": {
+        "rmse_last_window": 27.802915573120117,
+        "queries_with_changed_neighbors": 228,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            20,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 5135.0,
+            "lead_time_failures": 1
+          },
+          "fixed_rule": {
+            "cost": 10940.0,
+            "lead_time_failures": 8
+          },
+          "cascade": {
+            "cost": 5085.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 6297.5,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_73"
+            ],
+            "engines_on_failed_units": [
+              8
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -42.26684574450056,
+              -10.342365337493021
+            ]
+          },
+          "capped": {
+            "cost": 7710.0,
+            "lead_time_failures": 2,
+            "failed_units": [
+              "unit_248",
+              "unit_73"
+            ],
+            "engines_on_failed_units": [
+              10,
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -103.97005007868532,
+              -19.989328641748177
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -61.32890986274926,
+            -1.1005636763504312
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 5576.0999999999985,
+            "lead_time_failures": 1
+          },
+          "fixed_rule": {
+            "cost": 11232.4,
+            "lead_time_failures": 8
+          },
+          "cascade": {
+            "cost": 5894.999999999999,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 5857.699999999998,
+            "lead_time_failures": 1,
+            "failed_units": [
+              "unit_73"
+            ],
+            "engines_on_failed_units": [
+              8
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -14.923082434523813,
+              2.5728734439590673
+            ]
+          },
+          "capped": {
+            "cost": 6984.199999999998,
+            "lead_time_failures": 2,
+            "failed_units": [
+              "unit_248",
+              "unit_73"
+            ],
+            "engines_on_failed_units": [
+              10,
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -71.34068097633671,
+              -0.29577167148888667
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -59.085901612838114,
+            0.8221364173178581
+          ]
+        }
+      },
+      "seed45": {
+        "rmse_last_window": 27.45403480529785,
+        "queries_with_changed_neighbors": 220,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 4942.5,
+            "lead_time_failures": 1
+          },
+          "fixed_rule": {
+            "cost": 10880.0,
+            "lead_time_failures": 8
+          },
+          "cascade": {
+            "cost": 5025.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 8487.5,
+            "lead_time_failures": 3,
+            "failed_units": [
+              "unit_248",
+              "unit_73",
+              "unit_77"
+            ],
+            "engines_on_failed_units": [
+              5,
+              6,
+              6
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -150.70355005053383,
+              -25.31711161468715
+            ]
+          },
+          "capped": {
+            "cost": 7862.5,
+            "lead_time_failures": 2,
+            "failed_units": [
+              "unit_248",
+              "unit_73"
+            ],
+            "engines_on_failed_units": [
+              10,
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -119.44759423581054,
+              -25.366943652017408
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -9.499534016775396,
+            27.87761694467315
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 5374.1,
+            "lead_time_failures": 1
+          },
+          "fixed_rule": {
+            "cost": 11156.4,
+            "lead_time_failures": 8
+          },
+          "cascade": {
+            "cost": 5799.799999999998,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 8469.4,
+            "lead_time_failures": 4,
+            "failed_units": [
+              "unit_118",
+              "unit_248",
+              "unit_73",
+              "unit_77"
+            ],
+            "engines_on_failed_units": [
+              10,
+              5,
+              6,
+              6
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -135.67219425908783,
+              -7.049936176356351
+            ]
+          },
+          "capped": {
+            "cost": 7817.2,
+            "lead_time_failures": 3,
+            "failed_units": [
+              "unit_118",
+              "unit_248",
+              "unit_73"
+            ],
+            "engines_on_failed_units": [
+              10,
+              10,
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -110.40115107952806,
+              -5.138128882720906
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -9.504883572056057,
+            29.124907527629894
+          ]
+        }
+      },
+      "seed46": {
+        "rmse_last_window": 27.621915817260742,
+        "queries_with_changed_neighbors": 223,
+        "paper_cost_model": {
+          "tuned_thresholds_replace_now_soon": [
+            20,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 5142.5,
+            "lead_time_failures": 1
+          },
+          "fixed_rule": {
+            "cost": 10000.0,
+            "lead_time_failures": 7
+          },
+          "cascade": {
+            "cost": 4980.0,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 10927.5,
+            "lead_time_failures": 6,
+            "failed_units": [
+              "unit_118",
+              "unit_248",
+              "unit_40",
+              "unit_73",
+              "unit_77",
+              "unit_82"
+            ],
+            "engines_on_failed_units": [
+              8,
+              6,
+              10,
+              5,
+              8,
+              9
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -221.14049449115288,
+              -42.01720079997142
+            ]
+          },
+          "capped": {
+            "cost": 9045.0,
+            "lead_time_failures": 4,
+            "failed_units": [
+              "unit_248",
+              "unit_40",
+              "unit_77",
+              "unit_82"
+            ],
+            "engines_on_failed_units": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -189.50461504154643,
+              -0.21463373190648166
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -2.6239050558546513,
+            37.584496211157095
+          ]
+        },
+        "with_discarded_life": {
+          "tuned_thresholds_replace_now_soon": [
+            15,
+            25,
+            45
+          ],
+          "tuned": {
+            "cost": 5589.0999999999985,
+            "lead_time_failures": 1
+          },
+          "fixed_rule": {
+            "cost": 10299.2,
+            "lead_time_failures": 7
+          },
+          "cascade": {
+            "cost": 5749.5999999999985,
+            "lead_time_failures": 0
+          },
+          "unrestricted": {
+            "cost": 10154.2,
+            "lead_time_failures": 6,
+            "failed_units": [
+              "unit_118",
+              "unit_248",
+              "unit_40",
+              "unit_73",
+              "unit_77",
+              "unit_82"
+            ],
+            "engines_on_failed_units": [
+              8,
+              6,
+              10,
+              5,
+              8,
+              9
+            ],
+            "median_engines_per_query": 8.0,
+            "saving_vs_tuned_ci95_pct": [
+              -175.47544055821862,
+              -17.807042320582294
+            ]
+          },
+          "capped": {
+            "cost": 9281.3,
+            "lead_time_failures": 5,
+            "failed_units": [
+              "unit_248",
+              "unit_40",
+              "unit_73",
+              "unit_77",
+              "unit_82"
+            ],
+            "engines_on_failed_units": [
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "median_engines_per_query": 10.0,
+            "saving_vs_tuned_ci95_pct": [
+              -148.6654601200953,
+              -11.311483580802348
+            ]
+          },
+          "capped_saving_vs_unrestricted_ci95_pct": [
+            -2.9405366694155926,
+            27.141238609520364
+          ]
+        }
+      }
+    },
+    "pooled": {
+      "paper_cost_model": {
+        "mean_cost_over_seeds": {
+          "unrestricted": 8327.0,
+          "capped": 8082.0,
+          "tuned": 5113.5
+        },
+        "lead_time_failures_all_seeds": {
+          "unrestricted": 14,
+          "capped": 11,
+          "tuned": 5
+        },
+        "capped_saving_vs_unrestricted_pct": 2.942236099435571,
+        "ci95_pct": [
+          -4.817081773639892,
+          9.783145914290351
+        ],
+        "cost": "no clear difference",
+        "failures": "better",
+        "verdict": "helps"
+      },
+      "with_discarded_life": {
+        "mean_cost_over_seeds": {
+          "unrestricted": 7833.24,
+          "capped": 7724.8,
+          "tuned": 5757.58
+        },
+        "lead_time_failures_all_seeds": {
+          "unrestricted": 15,
+          "capped": 13,
+          "tuned": 6
+        },
+        "capped_saving_vs_unrestricted_pct": 1.3843569199973396,
+        "ci95_pct": [
+          -5.290503556068714,
+          7.622128620679384
+        ],
+        "cost": "no clear difference",
+        "failures": "better",
+        "verdict": "helps"
+      }
+    }
+  },
+  "overall": "supported"
+}

@@ -235,7 +235,7 @@ def worked_example(Xte, yte, Xtr, ytr, utr):
     model.eval()
     ctx = AdaptiveContext(domain="cmapss", machine_id=str(unit + 1), query_cycle=0, predicted_rul=float(pte[unit]),
                           neighbors=[NeighborContext(machine_id=utr[j].split("/")[1], cycle=cycles[j],
-                                                     rul=float(ytr[j]), distance=float(d))
+                                                     rul=float(min(ytr[j], CAP)), distance=float(d))
                                      for j, d in zip(order[unit], nd[unit])],
                           average_neighbor_rul=float(ny[unit].mean()), machine_dna=None)
     report = ExplanationEngine().explain(ctx, window=Xte[unit], ace=SimpleNamespace(get_world_model=lambda d, n: model))
