@@ -1,7 +1,10 @@
-"""Figures 2-6 of paper_reference_tone.md. Every number is computed here from the FD001 ablation checkpoint.
+"""Figures 1-6 of paper_reference_tone.md.
+
+Figures 1 and 4 are block diagrams of the code in server/. Figures 2, 3, 5 and 6 compute their numbers here
+from the FD001 ablation checkpoint.
 
 usage: python scripts/revision/make_reference_tone_figures.py
-Writes docs/paper/ieee/fig_rt2.png ... fig_rt6.png.
+Writes docs/paper/ieee/fig_rt1.png ... fig_rt6.png.
 """
 import json
 import textwrap
@@ -65,6 +68,7 @@ def save(fig, name):
 def compute():
     base.CHECKPOINTS["paper"] = (base.MODELS / "best_model.pt", 46)
     Xte, yte, Xtr, ytr, utr, _ = base.load_data()
+    assert len(Xtr) == 20631  # printed in Fig. 2
     ex = r2.worked_example(Xte, yte, Xtr, ytr, utr)
     zte, pte, ztr, _ = base.encode(base.CHECKPOINTS["paper"][0], Xte, Xtr)
     _, ny = base.neighbors(zte, ztr, ytr)
@@ -80,6 +84,53 @@ def compute():
     assert np.isclose(ex["predicted_rul"], ref["predicted_rul"], atol=1e-3)
     assert np.isclose(ex["sigma"], ref["sigma"], atol=1e-3)
     return dict(ex=ex, pred=pte, true=yte, sd=sd, acts=acts, u=u, history=history)
+
+
+# ---------------------------------------------------------------- Fig. 1: architecture
+def fig1():
+    W, H = 7.1, 4.4
+    fig, ax = canvas(W, H)
+    k = W / 1780  # the layout below is in pixels of a 1780 x 1150 drawing
+
+    def node(x0, y0, x1, y1, text, color):
+        ax.add_patch(FancyBboxPatch((x0 * k, y0 * k), (x1 - x0) * k, (y1 - y0) * k,
+                                    boxstyle="round,pad=0,rounding_size=0.08", fc=FILL[color], ec=color, lw=1.1))
+        ax.text((x0 + x1) / 2 * k, (y0 + y1) / 2 * k, text, ha="center", va="center", fontsize=7.3, linespacing=1.25)
+
+    def link(x0, y0, x1, y1):
+        arrow(ax, (x0 * k, y0 * k), (x1 * k, y1 * k))
+
+    ax.text(185 * k, 62 * k, "Machines", ha="center", va="center", fontsize=9, fontweight="bold")
+    machines = ["C-MAPSS FD001\n(turbofan)", "Laptop\n(psutil)", "Mobile\n(Android / Termux)",
+                "Server\n(SSH / simulation)", "Modbus TCP pump\n(simulated wear)"]
+    for i, text in enumerate(machines):
+        y = 118 + i * 173
+        node(42, y, 329, y + 143, text, GREY)
+        link(336, y + 70, 412, 553)
+    node(420, 118, 638, 988, "Adapter\nlayer\n\nNormalized\nReading\n\nhealth index\n[0, 1]\n+ canonical\nfeatures",
+         BLUE)
+    node(730, 248, 1034, 434, "World model\n2-layer LSTM\n+ attention", BLUE)
+    node(1126, 248, 1412, 434, "AMKB memory\npgvector cosine\nlabeled only", BLUE)
+    node(1487, 248, 1740, 434, "Explainability\nconfidence C\nocclusion\nattribution", BLUE)
+    node(1126, 508, 1412, 694, "Machine DNA\n16-d fingerprint\n(z-scored)", BLUE)
+    node(730, 560, 1034, 746, "Learning engine\nretrain -> gate\n(within 3% of best)\natomic promote", GREEN)
+    node(1487, 508, 1740, 746, "Monte Carlo\nsimulation\nM = 1000\nGaussian\nclip [0, 125]", BLUE)
+    node(1366, 820, 1740, 1096, "Decision graph\n4 actions, lead times\n30 / 10 / 3 / 0 cycles\n"
+         "rank: E[cost], P(fail),\nstd, name", ORANGE)
+    node(668, 820, 1310, 1096, "LLM agent safety gate\nmax. 3 work orders per machine per day\n"
+         "High / Critical: live alert (< 24 h) + exact fault match\n+ allowed action for that fault\n"
+         "Low / Medium: no alert check\n-> Pending Approval -> human sign-off", RED)
+    link(642, 341, 724, 341)
+    link(1038, 341, 1120, 341)
+    link(1416, 341, 1480, 341)
+    link(882, 556, 882, 440)
+    link(1269, 438, 1269, 502)
+    link(1613, 438, 1613, 502)
+    link(1613, 750, 1613, 814)
+    link(1362, 958, 1316, 958)
+    ax.text(684 * k, 212 * k, "30 x D", ha="center", fontsize=7.3)
+    ax.text(1080 * k, 212 * k, "z, RUL", ha="center", fontsize=7.3)
+    save(fig, "fig_rt1.png")
 
 
 # ---------------------------------------------------------------- Fig. 2: explanation workflow
@@ -115,11 +166,10 @@ def fig2(d):
     b.tick_params(labelsize=6, length=0)
     for i, v in enumerate(vals):
         b.text(v + 0.5, i, f"+{v:.1f}", va="center", fontsize=6)
-    report = (f"Prediction is grounded in 10 historically similar engine trajectories with an average true RUL of "
-              f"{np.mean(labels):.1f} cycles. {names[0]} readings are actively driving this prediction toward a "
-              f"shorter RUL estimate.")
-    box(ax, 3.42, 1.6, 3.66, 1.1, "Explanation report (template text)",
-        "\n".join(textwrap.wrap(report, 70)) + "\n\nCites labeled cases only, never model predictions.", GREY)
+    # ex["justification"] is ExplanationEngine's own text, unedited.
+    box(ax, 3.42, 1.6, 3.66, 1.13, "Explanation report (system output, verbatim)",
+        "\n".join(textwrap.wrap(ex["justification"], 74)) + "\n\nCites labeled cases only, never model predictions.",
+        GREY)
     arrow(ax, (2.45, 1.35), (2.45, 1.6))
     arrow(ax, (4.25, 1.35), (4.25, 1.6))
     arrow(ax, (3.17, 2.15), (3.42, 2.15))
@@ -135,7 +185,10 @@ def fig3(d):
     box(ax, 0.3, 0.55, 2.85, 1.05, "Monte Carlo simulation", "1,000 samples, clipped to [0, 125]", BLUE)
     h = inset(fig, W, H, 0.62, 0.95, 2.2, 0.46)
     h.set_facecolor("none")
-    samples = np.clip(np.random.default_rng(42).normal(ex["predicted_rul"], ex["sigma"], 1000), 0, 125)
+    # The same draws the costs below come from: the policy uses one stream, 1000 per unit in order.
+    stream = np.random.default_rng(42).normal(ex["predicted_rul"], ex["sigma"], base.M_SAMPLES * ex["unit_index"])
+    samples = np.clip(stream[-base.M_SAMPLES:], 0, 125)
+    assert np.isclose(np.mean(samples <= 30), ex["actions"]["CONTINUE_OPERATION"]["p_fail"])
     h.hist(samples, bins=30, color=BLUE)
     for tau in (30, 10):
         h.axvline(tau, color=RED, lw=0.7, ls="--")
@@ -160,7 +213,7 @@ def fig3(d):
 
 # ---------------------------------------------------------------- Fig. 4: learning engine and safety gate
 def fig4():
-    W, H = 3.45, 4.3
+    W, H = 3.45, 4.45
     fig, ax = canvas(W, H)
     ax.text(W / 2, 0.02, "Learning engine", ha="center", va="top", fontweight="bold", fontsize=7.5)
     y = 0.2
@@ -179,15 +232,17 @@ def fig4():
     ax.plot([0.05, W - 0.05], [y, y], color=GREY, lw=0.6, ls=":")
     ax.text(W / 2, y + 0.06, "Agent safety gate", ha="center", va="top", fontweight="bold", fontsize=7.5)
     y += 0.25
-    steps = [("Live alert", "fault type of one machine", GREY),
-             ("Language-model assistant", "may only call a structured tool", PURPLE),
-             ("Tool check", "action allowed for this fault type?", ORANGE),
+    steps = [("Language-model assistant", "proposes an action and picks its urgency", PURPLE),
+             ("Work-order tool", "at most 3 orders per machine per day", GREY),
+             ("High or Critical urgency?", "yes: recent alert, fault type and action must match\n"
+                                          "no (Low, Medium): no alert check", ORANGE),
              ("Pending work order", "role-checked human approval", RED)]
     for i, (title, body, color) in enumerate(steps):
-        box(ax, 0.3, y, 2.85, 0.36, title, body, color)
+        h = 0.36 + 0.13 * body.count("\n")
+        box(ax, 0.3, y, 2.85, h, title, body, color)
         if i < len(steps) - 1:
-            arrow(ax, (1.72, y + 0.36), (1.72, y + 0.45))
-        y += 0.45
+            arrow(ax, (1.72, y + h), (1.72, y + h + 0.09))
+        y += h + 0.09
     ax.text(W / 2, y + 0.02, "Promotions and work orders go to a hash-chained audit log.",
             ha="center", va="top", fontsize=6)
     save(fig, "fig_rt4.png")
@@ -195,7 +250,7 @@ def fig4():
 
 # ---------------------------------------------------------------- Fig. 5: output for one unit
 def fig5(d):
-    ex, W, H = d["ex"], 7.1, 3.82
+    ex, W, H = d["ex"], 7.1, 3.72
     fig, ax = canvas(W, H)
     hist = d["history"]
     cyc = [r.cycle for r in hist]
@@ -245,7 +300,7 @@ def fig5(d):
          f"ranks units and is not a probability. Costs are illustrative."),
     ]
     for i, (title, color, text) in enumerate(panels):
-        box(ax, 0.06 + i * 2.35, 3.05, 2.27, 0.74, title, "\n".join(textwrap.wrap(text, 46)), color, size=6.3)
+        box(ax, 0.06 + i * 2.35, 3.05, 2.27, 0.65, title, "\n".join(textwrap.wrap(text, 46)), color, size=6.3)
     save(fig, "fig_rt5.png")
 
 
@@ -255,7 +310,7 @@ def fig6(d):
     true, pred, sd = d["true"][order], d["pred"][order], d["sd"][order]
     acts = [str(d["acts"][i]) for i in order]
     x = np.arange(1, len(true) + 1)
-    fig, (a, b, c) = plt.subplots(3, 1, figsize=(7.1, 3.7), sharex=True, gridspec_kw={"height_ratios": [1.5, 1, 0.8]})
+    fig, (a, b, c) = plt.subplots(3, 1, figsize=(7.1, 3.45), sharex=True, gridspec_kw={"height_ratios": [1.5, 1, 0.8]})
     a.errorbar(x, pred, yerr=sd, fmt="o", ms=2, lw=0.6, color=BLUE, ecolor="#9dbbe3", label="estimate ± sigma")
     a.plot(x, true, color=RED, lw=1, label="true RUL")
     a.set_ylabel("RUL (cycles)"); a.legend(frameon=False, ncol=2, fontsize=6.5)
@@ -272,6 +327,7 @@ def fig6(d):
 
 if __name__ == "__main__":
     data = compute()
+    fig1()
     fig2(data)
     fig3(data)
     fig4()
@@ -280,4 +336,4 @@ if __name__ == "__main__":
     ex = data["ex"]
     print("unit", ex["unit_index"], "engines", len({n["engine"] for n in ex["neighbours"]}),
           "history", len(data["history"]), "actions", {str(a) for a in data["acts"]})
-    print("wrote fig_rt2.png ... fig_rt6.png")
+    print("wrote fig_rt1.png ... fig_rt6.png")
