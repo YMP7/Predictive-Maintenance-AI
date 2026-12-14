@@ -57,8 +57,8 @@ for name in ("Normal", "Body Text", "First Paragraph", "Compact"):
 set_font(S["Heading 1"], 10, bold=False)
 set_font(S["Heading 2"], 10, bold=False, italic=True)
 for n in ("Heading 1", "Heading 2"):
-    S[n].paragraph_format.space_before = Pt(6)
-    S[n].paragraph_format.space_after = Pt(3)
+    S[n].paragraph_format.space_before = Pt(4 if src == "paper.md" else 6)
+    S[n].paragraph_format.space_after = Pt(2 if src == "paper.md" else 3)
     S[n].paragraph_format.keep_with_next = True
 
 # Roman-numeral / lettered heading numbers, IEEE style
@@ -96,6 +96,8 @@ for p in doc.paragraphs:
         p.paragraph_format.first_line_indent = Inches(-0.3)
         p.paragraph_format.space_after = Pt(0)
         p.paragraph_format.space_before = Pt(0)
+        if src == "paper.md":
+            p.paragraph_format.line_spacing = 0.9  # keeps the paper on six pages
         for r in p.runs:
             r.font.size = Pt(8)
     elif sn in ("Image Caption", "Table Caption", "Caption"):
@@ -137,7 +139,7 @@ for t in doc.tables:
     longest = []
     for col in range(len(rows[0])):
         texts = [r[col].xpath("string(.)") for r in rows if sum(bool(c.xpath("string(.)")) for c in r) > 1]
-        longest.append(min(max(map(len, texts)), 48) + 3)
+        longest.append(min(max(map(len, texts)), 48) + (2 if src == "paper.md" else 3))
     widths = [Inches(3.45 * n / sum(longest)) for n in longest]
     t.autofit = False
     tbl_w = t._tbl.tblPr.find(qn("w:tblW"))
@@ -151,11 +153,12 @@ for t in doc.tables:
     for r in rows:
         for tc, width in zip(r, widths):
             tc.width = width
-    for row in t.rows:
+    for i, row in enumerate(t.rows):
         for c in row.cells:
             for p in c.paragraphs:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p.paragraph_format.space_after = Pt(0)
+                p.paragraph_format.keep_with_next = i < len(t.rows) - 1  # no table split across columns
                 for r in p.runs:
                     r.font.size = Pt(8)
 
@@ -255,13 +258,6 @@ if src != "paper.md":
     # same for the break which closes the one-column abstract
     front_sect = last_abs._p.pPr.find(qn("w:sectPr"))
     break_after(last_abs._p, front_sect)
-
-    # a table stays in one column
-    for t in doc.tables:
-        for row in t.rows[:-1]:
-            for c in row.cells:
-                for p in c.paragraphs:
-                    p.paragraph_format.keep_with_next = True
 
     wide = []
     for p in doc.paragraphs:
